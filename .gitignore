@@ -1,0 +1,10 @@
+.venv/
+.revision/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+.postman/
+postman/globals/
+API Django - practica/.resources/definition.yaml
+*.zip

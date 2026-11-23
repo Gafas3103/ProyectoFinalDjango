@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{base_url}}/typedocuments/{{type_id}}/"
+method: GET
+order: 4000
