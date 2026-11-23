@@ -1,0 +1,4 @@
+$kind: http-request
+url: '{{base_url}}/api/lugares/{{lugar_id}}/'
+method: GET
+order: 22000

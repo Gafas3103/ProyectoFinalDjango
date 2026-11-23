@@ -3,10 +3,15 @@ from django.urls import path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from customers.api.customers_api import CustomerApi, CustomerDetailApi, CustomerSearchApi
 from customers.api.typedocument_api import TypeDocumentApi, TypeDocumentDetailApi
+from turismo.api.lugares_api import LugarListApi, LugarDetailApi
+from turismo.views import inicio
 
 
 # rutas
 urlpatterns = [
+    path('', inicio, name='inicio'),
+    path('api/lugares/', LugarListApi.as_view(), name='lugares'),
+    path('api/lugares/<int:id>/', LugarDetailApi.as_view(), name='lugar-detail'),
     path('admin/', admin.site.urls),
     path('customers/', CustomerApi.as_view(), name='customers'),
     path('customers/search/', CustomerSearchApi.as_view(), name='customer-search'),

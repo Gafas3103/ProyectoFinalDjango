@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/lugares/{{lugar_id}}/'
+method: DELETE
+order: 24000
+scripts:
+- type: afterResponse
+  code: pm.test("Desactivado", () => pm.response.to.have.status(204));
+  language: text/javascript

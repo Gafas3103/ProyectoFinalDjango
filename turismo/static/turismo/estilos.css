@@ -1,0 +1,34 @@
+/* colores */
+:root { --verde: #234e43; --fondo: #f5f3ed; --tinta: #283d36; }
+body { background: var(--fondo); color: var(--tinta); font-family: system-ui, sans-serif; }
+[hidden] { display: none !important; }
+.cabecera { background: var(--verde); }
+.marca { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 650; }
+.marca:hover { color: #fff; }
+.marca small { display: block; font-weight: 400; color: #d1dfd8; font-size: .75rem; }
+.simbolo { border: 1px solid #8ba69b; border-radius: 50%; padding: 9px; font-family: Georgia, serif; font-size: 1rem; }
+.presentacion { border-left: 3px solid #b89a5d; padding: 8px 0 8px 22px; }
+.presentacion h1 { font-family: Georgia, serif; font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.presentacion p { color: #63716b; max-width: 660px; }
+.etiqueta, .numero-paso { font-size: .69rem; letter-spacing: .12em; font-weight: 700; color: #6c796e; }
+
+/* formularios */
+.tarjeta { background: #fff; border: 1px solid #e0e3da; border-radius: 10px; padding: 25px; }
+.entrada { max-width: 420px; margin: 32px auto 50px; }
+.form-label { font-size: .85rem; font-weight: 600; }
+.form-control { border-color: #d5ddd6; }
+.form-control:focus { border-color: #527867; box-shadow: 0 0 0 .2rem #234e4320; }
+.btn-primary { --bs-btn-bg: #234e43; --bs-btn-border-color: #234e43; --bs-btn-hover-bg: #183d33; --bs-btn-hover-border-color: #183d33; --bs-btn-active-bg: #183d33; --bs-btn-disabled-bg: #527867; --bs-btn-disabled-border-color: #527867; }
+.btn-outline-primary { --bs-btn-color: #234e43; --bs-btn-border-color: #234e43; --bs-btn-hover-bg: #234e43; --bs-btn-hover-border-color: #234e43; --bs-btn-active-bg: #234e43; }
+.form-check-input:checked { background-color: var(--verde); border-color: var(--verde); }
+
+/* listado */
+.table th { font-size: .72rem; color: #68766e; text-transform: uppercase; letter-spacing: .04em; background: #f6f7f3; padding: 12px 8px; }
+.table td { font-size: .86rem; padding: 15px 8px; }
+.table .acciones { display: flex; flex-wrap: wrap; gap: 5px; min-width: 150px; }
+.estado { display: inline-block; border-radius: 4px; padding: 4px 7px; font-size: .72rem; background: #e9f2e9; color: #2b603f; }
+.estado.inactivo { background: #eee; color: #666; }
+.vacio { text-align: center; color: #6c796e; padding: 40px 10px; }
+.descripcion { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pie { border-top: 1px solid #dce1d8; margin-top: 40px; padding-top: 20px; padding-bottom: 25px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: #6c796e; font-size: .73rem; }
+@media (max-width: 575px) { .tarjeta { padding: 19px; } .presentacion { padding-left: 15px; } .table th, .table td { white-space: nowrap; } }
