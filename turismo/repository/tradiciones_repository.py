@@ -1,0 +1,34 @@
+from turismo.models import Tradicion
+
+
+# clases
+class TradicionesRepository:
+    # consultas
+    def listar(self, incluir_inactivas=False):
+        tradiciones = Tradicion.objects.select_related('lugar').order_by('nombre', 'id')
+        if not incluir_inactivas:
+            tradiciones = tradiciones.filter(activo=True)
+        return tradiciones
+
+    def buscar(self, id):
+        return Tradicion.objects.select_related('lugar').filter(pk=id).first()
+
+    def buscar_repetida(self, nombre, municipio, excluir_id=None):
+        tradiciones = Tradicion.objects.filter(nombre__iexact=nombre, municipio__iexact=municipio)
+        if excluir_id is not None:
+            tradiciones = tradiciones.exclude(pk=excluir_id)
+        return tradiciones.exists()
+
+    # guardar
+    def crear(self, **data):
+        return Tradicion.objects.create(**data)
+
+    def actualizar(self, tradicion, **data):
+        for campo, valor in data.items():
+            setattr(tradicion, campo, valor)
+        tradicion.save()
+        return tradicion
+
+    def desactivar(self, tradicion):
+        tradicion.activo = False
+        tradicion.save(update_fields=['activo'])

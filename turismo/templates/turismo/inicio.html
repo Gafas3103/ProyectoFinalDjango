@@ -1,51 +1,7 @@
+{% extends 'turismo/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Rutas con Historia | Lugares culturales</title>
-    <link rel="stylesheet" href="{% static 'turismo/vendor/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'turismo/estilos.css' %}">
-    <script src="{% static 'turismo/lugares.js' %}" defer></script>
-</head>
-<body>
-    <header class="cabecera">
-        <div class="container d-flex justify-content-between align-items-center gap-3 py-3">
-            <a class="marca" href="/" aria-label="Rutas con Historia, inicio">
-                <span class="simbolo" aria-hidden="true">RH</span>
-                <span>Rutas con Historia<small>Turismo cultural</small></span>
-            </a>
-            <button id="salir" class="btn btn-outline-light btn-sm" hidden>Cerrar sesión</button>
-        </div>
-    </header>
-
-    <main class="container py-4 py-md-5">
-        <section class="presentacion mb-4">
-            <span class="etiqueta">CONOCER · CUIDAR · COMPARTIR</span>
-            <h1 class="mt-3">Cada lugar tiene una historia.</h1>
-            <p class="mb-0">Un espacio para organizar y dar a conocer los lugares culturales de nuestra comunidad.</p>
-        </section>
-
-        <div id="mensaje" class="alert" role="alert" hidden></div>
-
-        <section id="entrada" class="tarjeta entrada">
-            <span class="etiqueta">BIENVENIDO</span>
-            <h2 class="h4 mt-2">Ingresa a tu cuenta</h2>
-            <p class="text-secondary">Consulta y administra los lugares culturales.</p>
-            <form id="form-login">
-                <div class="mb-3">
-                    <label class="form-label" for="usuario">Usuario</label>
-                    <input id="usuario" name="username" class="form-control" autocomplete="username" required>
-                </div>
-                <div class="mb-4">
-                    <label class="form-label" for="clave">Contraseña</label>
-                    <input id="clave" name="password" type="password" class="form-control" autocomplete="current-password" required>
-                </div>
-                <button id="ingresar" class="btn btn-primary w-100" type="submit">Ingresar</button>
-            </form>
-        </section>
-
+{% block script %}<script src="{% static 'turismo/lugares.js' %}" defer></script>{% endblock %}
+{% block contenido %}
         <section id="panel" hidden>
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
                 <div>
@@ -123,11 +79,4 @@
                 </div>
             </div>
         </section>
-    </main>
-
-    <footer class="container pie">
-        <span>Rutas con Historia · Proyecto de turismo cultural</span>
-        <span>Cristian Serrano · Alejandro Rivera · Palencia Florez</span>
-    </footer>
-</body>
-</html>
+{% endblock %}

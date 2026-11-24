@@ -4,12 +4,16 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from customers.api.customers_api import CustomerApi, CustomerDetailApi, CustomerSearchApi
 from customers.api.typedocument_api import TypeDocumentApi, TypeDocumentDetailApi
 from turismo.api.lugares_api import LugarListApi, LugarDetailApi
-from turismo.views import inicio
+from turismo.views import inicio, tradiciones
+from turismo.api.tradiciones_api import TradicionListApi, TradicionDetailApi
 
 
 # rutas
 urlpatterns = [
     path('', inicio, name='inicio'),
+    path('tradiciones/', tradiciones, name='tradiciones-pantalla'),
+    path('api/tradiciones/', TradicionListApi.as_view(), name='tradiciones'),
+    path('api/tradiciones/<int:id>/', TradicionDetailApi.as_view(), name='tradicion-detail'),
     path('api/lugares/', LugarListApi.as_view(), name='lugares'),
     path('api/lugares/<int:id>/', LugarDetailApi.as_view(), name='lugar-detail'),
     path('admin/', admin.site.urls),

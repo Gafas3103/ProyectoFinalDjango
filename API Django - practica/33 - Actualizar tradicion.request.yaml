@@ -1,0 +1,9 @@
+$kind: http-request
+url: '{{base_url}}/api/tradiciones/{{tradicion_id}}/'
+method: PATCH
+order: 33000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"epoca\": \"Diciembre\"\n}"

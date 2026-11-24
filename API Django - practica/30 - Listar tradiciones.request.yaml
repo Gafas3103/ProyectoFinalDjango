@@ -1,0 +1,4 @@
+$kind: http-request
+url: '{{base_url}}/api/tradiciones/'
+method: GET
+order: 30000

@@ -18,6 +18,11 @@ body { background: var(--fondo); color: var(--tinta); font-family: system-ui, sa
 .form-label { font-size: .85rem; font-weight: 600; }
 .form-control { border-color: #d5ddd6; }
 .form-control:focus { border-color: #527867; box-shadow: 0 0 0 .2rem #234e4320; }
+.form-select:focus { border-color: #527867; box-shadow: 0 0 0 .2rem #234e4320; }
+.menu-modulos { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #dce1d8; padding-bottom: 12px; }
+.menu-modulos a { color: var(--verde); text-decoration: none; padding: 8px 15px; border-radius: 6px; font-size: .85rem; }
+.menu-modulos a:hover { background: #e5eae1; }
+.menu-modulos a.seleccionado { background: var(--verde); color: #fff; }
 .btn-primary { --bs-btn-bg: #234e43; --bs-btn-border-color: #234e43; --bs-btn-hover-bg: #183d33; --bs-btn-hover-border-color: #183d33; --bs-btn-active-bg: #183d33; --bs-btn-disabled-bg: #527867; --bs-btn-disabled-border-color: #527867; }
 .btn-outline-primary { --bs-btn-color: #234e43; --bs-btn-border-color: #234e43; --bs-btn-hover-bg: #234e43; --bs-btn-hover-border-color: #234e43; --bs-btn-active-bg: #234e43; }
 .form-check-input:checked { background-color: var(--verde); border-color: var(--verde); }
