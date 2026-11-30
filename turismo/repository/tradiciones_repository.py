@@ -1,4 +1,5 @@
 from turismo.models import Tradicion
+from turismo.textos import clave_texto
 
 
 # clases
@@ -14,10 +15,13 @@ class TradicionesRepository:
         return Tradicion.objects.select_related('lugar').filter(pk=id).first()
 
     def buscar_repetida(self, nombre, municipio, excluir_id=None):
-        tradiciones = Tradicion.objects.filter(nombre__iexact=nombre, municipio__iexact=municipio)
+        tradiciones = Tradicion.objects.all()
         if excluir_id is not None:
             tradiciones = tradiciones.exclude(pk=excluir_id)
-        return tradiciones.exists()
+        for tradicion in tradiciones.only('nombre', 'municipio'):
+            if clave_texto(tradicion.nombre) == clave_texto(nombre) and clave_texto(tradicion.municipio) == clave_texto(municipio):
+                return True
+        return False
 
     # guardar
     def crear(self, **data):

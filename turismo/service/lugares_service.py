@@ -1,4 +1,5 @@
 from turismo.repository.lugares_repository import LugaresRepository
+from turismo.textos import clave_texto
 
 
 # clases
@@ -31,6 +32,9 @@ class LugaresService:
         if not lugar.activo:
             raise ValueError('El lugar esta inactivo y no se puede editar.')
         self.validar_repetido(data, lugar)
+        municipio = data.get('municipio', lugar.municipio)
+        if clave_texto(municipio) != clave_texto(lugar.municipio) and self.repository.tiene_tradiciones(lugar):
+            raise ValueError('No puedes cambiar el municipio de un lugar con tradiciones asociadas. Revisa sus vinculos primero.')
         return self.repository.actualizar(lugar, **data)
 
     def desactivar(self, lugar):

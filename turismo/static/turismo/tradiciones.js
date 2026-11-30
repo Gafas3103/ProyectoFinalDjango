@@ -18,7 +18,15 @@ function ocultarMensaje() {
 }
 
 function obtenerSesion() {
-    return JSON.parse(sessionStorage.getItem(sesion) || 'null');
+    try {
+        const datos = JSON.parse(sessionStorage.getItem(sesion) || 'null');
+        if (datos && typeof datos.access === 'string' && datos.access.trim()
+            && typeof datos.refresh === 'string' && datos.refresh.trim()) return datos;
+    } catch (error) {
+        // se limpia una sesion que no se puede leer
+    }
+    sessionStorage.removeItem(sesion);
+    return null;
 }
 
 function mostrarPantalla(ingreso) {
@@ -42,6 +50,22 @@ function cerrarSesion() {
 }
 
 // peticiones
+async function enviar(ruta, opciones) {
+    try {
+        return await fetch(ruta, opciones);
+    } catch (error) {
+        throw new Error('No hay conexión con el servidor. Revisa que Django esté funcionando en el puerto 8001.');
+    }
+}
+
+async function leerRespuesta(respuesta) {
+    try {
+        return await respuesta.json();
+    } catch (error) {
+        throw new Error('El servidor devolvió una respuesta inesperada. Revisa la terminal de Django.');
+    }
+}
+
 async function peticion(ruta, metodo = 'GET', datos = null, reintentar = true) {
     const actual = obtenerSesion();
     if (!actual) throw new Error('Ingresa a tu cuenta para continuar.');
@@ -50,15 +74,15 @@ async function peticion(ruta, metodo = 'GET', datos = null, reintentar = true) {
         headers: { 'Authorization': 'Bearer ' + actual.access, 'Content-Type': 'application/json' }
     };
     if (datos !== null) opciones.body = JSON.stringify(datos);
-    const respuesta = await fetch(ruta, opciones);
+    const respuesta = await enviar(ruta, opciones);
     if (respuesta.status === 401) {
         if (reintentar) {
-            const renovacion = await fetch('/api/token/refresh/', {
+            const renovacion = await enviar('/api/token/refresh/', {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ refresh: actual.refresh })
             });
             if (renovacion.ok) {
-                const tokens = await renovacion.json();
+                const tokens = await leerRespuesta(renovacion);
                 sessionStorage.setItem(sesion, JSON.stringify({ ...actual, access: tokens.access }));
                 return peticion(ruta, metodo, datos, false);
             }
@@ -67,7 +91,7 @@ async function peticion(ruta, metodo = 'GET', datos = null, reintentar = true) {
         throw new Error('La sesión terminó. Ingresa otra vez.');
     }
     if (respuesta.status === 204) return null;
-    const resultado = await respuesta.json();
+    const resultado = await leerRespuesta(respuesta);
     if (!respuesta.ok) {
         const errores = Object.entries(resultado).map(([campo, valor]) => {
             return (campo === 'detail' ? '' : campo + ': ') + (Array.isArray(valor) ? valor.join(' ') : valor);
@@ -85,15 +109,16 @@ document.getElementById('form-login').addEventListener('submit', async (evento) 
     boton.disabled = true;
     boton.textContent = 'Ingresando...';
     try {
-        const respuesta = await fetch('/api/token/', {
+        const respuesta = await enviar('/api/token/', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 username: document.getElementById('usuario').value.trim(),
                 password: document.getElementById('clave').value
             })
         });
-        if (!respuesta.ok) throw new Error('No se pudo ingresar. Revisa el usuario y la contraseña.');
-        sessionStorage.setItem(sesion, JSON.stringify(await respuesta.json()));
+        if (respuesta.status === 401 || respuesta.status === 400) throw new Error('No se pudo ingresar. Revisa el usuario y la contraseña.');
+        if (!respuesta.ok) throw new Error('El servidor no pudo iniciar sesión. Revisa la terminal de Django.');
+        sessionStorage.setItem(sesion, JSON.stringify(await leerRespuesta(respuesta)));
         document.getElementById('clave').value = '';
         mostrarPantalla(true);
         await cargarTradiciones();

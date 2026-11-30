@@ -1,0 +1,364 @@
+{
+  "info": {
+    "name": "Turismo - presentacion",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "usuario",
+      "value": ""
+    },
+    {
+      "key": "clave",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "refresh",
+      "value": ""
+    },
+    {
+      "key": "lugar_id",
+      "value": ""
+    },
+    {
+      "key": "tradicion_id",
+      "value": ""
+    },
+    {
+      "key": "ensayo",
+      "value": "Ensayo1"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Login - espera 200",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/token/"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{usuario}}\",\n  \"password\": \"{{clave}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "02 Sin token - espera 401",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/lugares/"
+        },
+        "header": []
+      }
+    },
+    {
+      "name": "03 Crear lugar - espera 201",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/lugares/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Lugar Demo {{ensayo}}\",\n  \"municipio\": \"Municipio de ejemplo\",\n  \"direccion\": \"Calle 1\",\n  \"descripcion\": \"Lugar ficticio creado para demostrar el avance de turismo cultural.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04 Listar lugares - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/lugares/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "05 Consultar lugar - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/lugares/{{lugar_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "06 Actualizar lugar - espera 200",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{base_url}}/api/lugares/{{lugar_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Lugar Demo {{ensayo}}\",\n  \"municipio\": \"Municipio de ejemplo\",\n  \"direccion\": \"Calle 2\",\n  \"descripcion\": \"Lugar ficticio creado para demostrar el avance de turismo cultural.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07 Crear tradicion - espera 201",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/tradiciones/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Tradicion Demo {{ensayo}}\",\n  \"municipio\": \"Municipio de ejemplo\",\n  \"tipo\": \"artesania\",\n  \"epoca\": \"Todo el año\",\n  \"descripcion\": \"Encuentro ficticio para compartir saberes y tradiciones de la comunidad.\",\n  \"lugar\": \"{{lugar_id}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "08 Consultar tradicion - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/tradiciones/{{tradicion_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "09 Actualizar tradicion - espera 200",
+      "request": {
+        "method": "PATCH",
+        "url": {
+          "raw": "{{base_url}}/api/tradiciones/{{tradicion_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"epoca\": \"Diciembre\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 Regla del municipio - espera 400",
+      "request": {
+        "method": "PATCH",
+        "url": {
+          "raw": "{{base_url}}/api/lugares/{{lugar_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"municipio\": \"Otro municipio\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "11 Desactivar tradicion - espera 204",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/api/tradiciones/{{tradicion_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "12 Ver tradicion inactiva - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/tradiciones/{{tradicion_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "13 Desactivar lugar - espera 204",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/api/lugares/{{lugar_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "14 Ver lugar inactivo - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/lugares/{{lugar_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "15 Renovar access - espera 200",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/token/refresh/"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh\": \"{{refresh}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

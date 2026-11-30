@@ -1,4 +1,5 @@
 from turismo.repository.tradiciones_repository import TradicionesRepository
+from turismo.textos import clave_texto
 
 
 # clases
@@ -26,7 +27,7 @@ class TradicionesService:
             mismo_lugar = tradicion is not None and tradicion.lugar_id == lugar.pk
             if not lugar.activo and not mismo_lugar:
                 raise ValueError('Solo puedes asociar un lugar activo.')
-            if lugar.municipio.casefold() != municipio.casefold():
+            if clave_texto(lugar.municipio) != clave_texto(municipio):
                 raise ValueError('La tradicion y el lugar deben pertenecer al mismo municipio.')
 
     # guardar

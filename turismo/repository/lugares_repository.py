@@ -1,4 +1,5 @@
 from turismo.models import LugarCultural
+from turismo.textos import clave_texto
 
 
 # clases
@@ -14,10 +15,16 @@ class LugaresRepository:
         return LugarCultural.objects.filter(pk=id).first()
 
     def buscar_repetido(self, nombre, municipio, excluir_id=None):
-        lugares = LugarCultural.objects.filter(nombre__iexact=nombre, municipio__iexact=municipio)
+        lugares = LugarCultural.objects.all()
         if excluir_id is not None:
             lugares = lugares.exclude(pk=excluir_id)
-        return lugares.exists()
+        for lugar in lugares.only('nombre', 'municipio'):
+            if clave_texto(lugar.nombre) == clave_texto(nombre) and clave_texto(lugar.municipio) == clave_texto(municipio):
+                return True
+        return False
+
+    def tiene_tradiciones(self, lugar):
+        return lugar.tradicion_set.exists()
 
     # guardar
     def crear(self, **data):
