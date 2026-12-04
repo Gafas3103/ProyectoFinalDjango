@@ -1,0 +1,12 @@
+COLECCION POSTMAN
+
+Las peticiones estan en la carpeta "API Django - practica".
+La configuracion con usuario, clave y tokens es local y no se sube a GitHub.
+
+Despues de clonar, ejecutar en PowerShell desde la raiz del proyecto:
+
+New-Item -ItemType Directory -Force ".\API Django - practica\.resources"
+Copy-Item ".\postman\collection-definition.example.yaml" ".\API Django - practica\.resources\definition.yaml"
+
+Luego abre la coleccion en Postman y configura tus variables username y password.
+Inicia Django en el puerto 8001. Ejecuta primero "1 - Iniciar sesion".

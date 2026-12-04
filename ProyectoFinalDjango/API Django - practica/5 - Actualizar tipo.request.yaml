@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{base_url}}/typedocuments/{{type_id}}/"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "type_name": "Documento {{run_id}}"
+    }
+order: 5000

@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{base_url}}/typedocuments/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "type_name": "Cedula {{run_id}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Creado", () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set("type_id", pm.response.json().type_id);
+    language: text/javascript
+order: 2000

@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/customers/{{customer_id}}/"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "customer_document": "{{run_id}}",
+      "customer_name": "Ana Lopez",
+      "customer_email": "ana{{run_id}}@example.com",
+      "customer_cellphone": "3007654321",
+      "customer_status": "1",
+      "type_document": "{{type_id}}"
+    }
+order: 9000

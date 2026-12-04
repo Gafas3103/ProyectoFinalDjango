@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/customers/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "customer_document": "{{run_id}}",
+      "customer_name": "Ana Perez",
+      "customer_email": "ana{{run_id}}@example.com",
+      "customer_cellphone": "3001234567",
+      "customer_status": "1",
+      "type_document": "{{type_id}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Creado", () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set("customer_id", pm.response.json().customer_id);
+    language: text/javascript
+order: 6000
