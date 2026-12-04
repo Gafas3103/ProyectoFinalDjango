@@ -39,6 +39,9 @@ class TradicionesService:
         if not tradicion.activo:
             raise ValueError('La tradicion esta inactiva y no se puede editar.')
         self.validar(data, tradicion)
+        municipio = data.get('municipio', tradicion.municipio)
+        if clave_texto(municipio) != clave_texto(tradicion.municipio) and self.repository.tiene_eventos(tradicion):
+            raise ValueError('No puedes cambiar el municipio de una tradicion relacionada con eventos.')
         return self.repository.actualizar(tradicion, **data)
 
     def desactivar(self, tradicion):

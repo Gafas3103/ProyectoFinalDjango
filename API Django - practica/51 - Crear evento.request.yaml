@@ -1,0 +1,13 @@
+$kind: http-request
+url: '{{base_url}}/api/eventos/'
+method: POST
+order: 51000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"nombre\": \"Evento {{run_id}}\",\n  \"descripcion\": \"Evento ficticio para comprobar el cuarto modulo de turismo cultural.\",\n  \"lugar\": {{lugar_id}},\n  \"tradicion\": null,\n  \"fecha_hora\": \"2027-03-20T18:00:00-05:00\",\n  \"cupos_totales\": 40,\n  \"precio\": \"15000.00\"\n}"
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Evento creado\", () => pm.response.to.have.status(201));\nif (pm.response.code === 201) pm.collectionVariables.set(\"evento_id\", pm.response.json().id);"
+  language: text/javascript

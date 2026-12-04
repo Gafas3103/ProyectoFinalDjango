@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/eventos/{{evento_id}}/'
+method: DELETE
+order: 54000
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Desactivado\", () => pm.response.to.have.status(204));"
+  language: text/javascript

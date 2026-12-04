@@ -38,6 +38,8 @@ class LugaresService:
                 raise ValueError('No puedes cambiar el municipio de un lugar con tradiciones asociadas. Revisa sus vinculos primero.')
             if self.repository.tiene_rutas(lugar):
                 raise ValueError('No puedes cambiar el municipio de un lugar que hace parte de rutas. Revisa sus rutas primero.')
+            if self.repository.tiene_eventos(lugar):
+                raise ValueError('No puedes cambiar el municipio de un lugar con eventos programados. Revisa sus eventos primero.')
         return self.repository.actualizar(lugar, **data)
 
     def desactivar(self, lugar):

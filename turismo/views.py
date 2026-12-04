@@ -12,3 +12,7 @@ def tradiciones(request):
 
 def rutas(request):
     return render(request, 'turismo/rutas.html')
+
+
+def eventos(request):
+    return render(request, 'turismo/eventos.html')

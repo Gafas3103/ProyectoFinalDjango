@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/eventos/'
+method: GET
+order: 50000
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Eventos listados\", () => pm.response.to.have.status(200));"
+  language: text/javascript

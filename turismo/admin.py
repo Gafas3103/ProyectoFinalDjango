@@ -1,5 +1,5 @@
 from django.contrib import admin
-from turismo.models import LugarCultural, Tradicion, RutaCultural
+from turismo.models import LugarCultural, Tradicion, RutaCultural, EventoCultural
 
 
 @admin.register(LugarCultural)
@@ -28,6 +28,16 @@ class RutaAdmin(admin.ModelAdmin):
     list_display = ['nombre', 'municipio', 'duracion_minutos', 'activo']
     list_filter = ['activo']
     search_fields = ['nombre', 'municipio']
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(EventoCultural)
+class EventoAdmin(admin.ModelAdmin):
+    list_display = ['nombre', 'lugar', 'fecha_hora', 'cupos_totales', 'precio', 'activo']
+    list_filter = ['activo']
+    search_fields = ['nombre']
 
     def has_delete_permission(self, request, obj=None):
         return False

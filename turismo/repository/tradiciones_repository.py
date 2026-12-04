@@ -23,6 +23,9 @@ class TradicionesRepository:
                 return True
         return False
 
+    def tiene_eventos(self, tradicion):
+        return tradicion.eventocultural_set.exists()
+
     # guardar
     def crear(self, **data):
         return Tradicion.objects.create(**data)

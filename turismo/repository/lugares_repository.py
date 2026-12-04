@@ -29,6 +29,9 @@ class LugaresRepository:
     def tiene_rutas(self, lugar):
         return lugar.paradaruta_set.exists()
 
+    def tiene_eventos(self, lugar):
+        return lugar.eventocultural_set.exists()
+
     # guardar
     def crear(self, **data):
         return LugarCultural.objects.create(**data)

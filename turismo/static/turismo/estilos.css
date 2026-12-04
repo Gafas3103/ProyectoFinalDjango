@@ -43,3 +43,8 @@ body { background: var(--fondo); color: var(--tinta); font-family: system-ui, sa
 .paradas li { padding: 6px 0; border-bottom: 1px solid #e8ebe4; }
 .paradas li > span:first-child { margin-right: 10px; }
 .paradas .acciones { display: inline-flex; gap: 5px; float: right; }
+
+/* cupos de un evento */
+.barra-cupos { background: #e8ebe4; border-radius: 6px; height: 10px; overflow: hidden; }
+.barra-cupos span { display: block; height: 100%; background: #527867; }
+.estado.realizado { background: #f3ecd9; color: #7a5f1e; }

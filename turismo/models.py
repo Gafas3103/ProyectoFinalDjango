@@ -79,3 +79,20 @@ class ParadaRuta(models.Model):
 
     def __str__(self):
         return f'{self.ruta_id} · {self.orden}'
+
+class EventoCultural(models.Model):
+    nombre = models.CharField(max_length=140, validators=[RegexValidator(
+        regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9][A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9 .,'&()/\-]*\Z",
+        message='El nombre solo permite letras, numeros y signos comunes.',
+    )])
+    descripcion = models.TextField(max_length=2000, validators=[MinLengthValidator(20)])
+    lugar = models.ForeignKey(LugarCultural, on_delete=models.PROTECT)
+    tradicion = models.ForeignKey(Tradicion, on_delete=models.PROTECT, null=True, blank=True)
+    fecha_hora = models.DateTimeField()
+    cupos_totales = models.PositiveIntegerField(validators=[MinValueValidator(1), MaxValueValidator(10000)])
+    precio = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    activo = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.nombre
+

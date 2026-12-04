@@ -37,6 +37,10 @@
       "value": ""
     },
     {
+      "key": "evento_id",
+      "value": ""
+    },
+    {
       "key": "ensayo",
       "value": "Ensayo1"
     }
@@ -462,7 +466,145 @@
       }
     },
     {
-      "name": "20 Desactivar lugar - espera 204",
+      "name": "20 Crear evento - espera 201",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/eventos/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Evento Demo {{ensayo}}\",\n  \"descripcion\": \"Evento ficticio para comprobar el cuarto modulo de turismo cultural.\",\n  \"lugar\": {{lugar_id}},\n  \"tradicion\": null,\n  \"fecha_hora\": \"2027-03-20T18:00:00-05:00\",\n  \"cupos_totales\": 40,\n  \"precio\": \"15000.00\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "21 Listar eventos - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/eventos/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "22 Consultar evento - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/eventos/{{evento_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "23 Actualizar evento - espera 200",
+      "request": {
+        "method": "PATCH",
+        "url": {
+          "raw": "{{base_url}}/api/eventos/{{evento_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cupos_totales\": 60\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "24 Fecha pasada - espera 400",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/eventos/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Evento pasado\",\n  \"descripcion\": \"Evento ficticio para comprobar el cuarto modulo de turismo cultural.\",\n  \"lugar\": {{lugar_id}},\n  \"tradicion\": null,\n  \"fecha_hora\": \"2020-01-01T18:00:00-05:00\",\n  \"cupos_totales\": 40,\n  \"precio\": \"15000.00\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "25 Desactivar evento - espera 204",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/api/eventos/{{evento_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "26 Desactivar lugar - espera 204",
       "request": {
         "method": "DELETE",
         "url": {
@@ -478,7 +620,7 @@
       }
     },
     {
-      "name": "21 Ver lugar inactivo - espera 200",
+      "name": "27 Ver lugar inactivo - espera 200",
       "request": {
         "method": "GET",
         "url": {
@@ -494,7 +636,7 @@
       }
     },
     {
-      "name": "22 Renovar access - espera 200",
+      "name": "28 Renovar access - espera 200",
       "request": {
         "method": "POST",
         "url": {
