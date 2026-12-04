@@ -1,0 +1,13 @@
+$kind: http-request
+url: '{{base_url}}/api/rutas/{{ruta_id}}/'
+method: PATCH
+order: 43000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"duracion_minutos\": 120\n}"
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Ruta actualizada\", () => pm.response.to.have.status(200));"
+  language: text/javascript

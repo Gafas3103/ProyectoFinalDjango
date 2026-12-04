@@ -29,13 +29,14 @@
         <nav class="menu-modulos mb-4" aria-label="Módulos de turismo">
             <a href="{% url 'inicio' %}" {% if request.resolver_match.url_name == 'inicio' %}class="seleccionado" aria-current="page"{% endif %}>01 · Lugares culturales</a>
             <a href="{% url 'tradiciones-pantalla' %}" {% if request.resolver_match.url_name == 'tradiciones-pantalla' %}class="seleccionado" aria-current="page"{% endif %}>02 · Tradiciones locales</a>
+            <a href="{% url 'rutas-pantalla' %}" {% if request.resolver_match.url_name == 'rutas-pantalla' %}class="seleccionado" aria-current="page"{% endif %}>03 · Rutas culturales</a>
         </nav>
 
         <div id="mensaje" class="alert" role="alert" hidden></div>
         <section id="entrada" class="tarjeta entrada">
             <span class="etiqueta">BIENVENIDO</span>
             <h2 class="h4 mt-2">Ingresa a tu cuenta</h2>
-            <p class="text-secondary">Consulta y administra los lugares y las tradiciones.</p>
+            <p class="text-secondary">Consulta y administra los lugares, las tradiciones y las rutas.</p>
             <form id="form-login">
                 <div class="mb-3">
                     <label class="form-label" for="usuario">Usuario</label>

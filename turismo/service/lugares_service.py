@@ -33,8 +33,11 @@ class LugaresService:
             raise ValueError('El lugar esta inactivo y no se puede editar.')
         self.validar_repetido(data, lugar)
         municipio = data.get('municipio', lugar.municipio)
-        if clave_texto(municipio) != clave_texto(lugar.municipio) and self.repository.tiene_tradiciones(lugar):
-            raise ValueError('No puedes cambiar el municipio de un lugar con tradiciones asociadas. Revisa sus vinculos primero.')
+        if clave_texto(municipio) != clave_texto(lugar.municipio):
+            if self.repository.tiene_tradiciones(lugar):
+                raise ValueError('No puedes cambiar el municipio de un lugar con tradiciones asociadas. Revisa sus vinculos primero.')
+            if self.repository.tiene_rutas(lugar):
+                raise ValueError('No puedes cambiar el municipio de un lugar que hace parte de rutas. Revisa sus rutas primero.')
         return self.repository.actualizar(lugar, **data)
 
     def desactivar(self, lugar):

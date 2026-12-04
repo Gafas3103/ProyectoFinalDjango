@@ -8,3 +8,7 @@ def inicio(request):
 
 def tradiciones(request):
     return render(request, 'turismo/tradiciones.html')
+
+
+def rutas(request):
+    return render(request, 'turismo/rutas.html')

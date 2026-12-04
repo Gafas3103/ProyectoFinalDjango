@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/rutas/{{ruta_id}}/'
+method: GET
+order: 42000
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Ruta consultada\", () => pm.response.to.have.status(200));"
+  language: text/javascript

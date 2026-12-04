@@ -28,7 +28,7 @@ function preparar(archivo) {
     return { contexto, valores };
 }
 
-for (const archivo of ['lugares.js', 'tradiciones.js']) {
+for (const archivo of ['lugares.js', 'tradiciones.js', 'rutas.js']) {
     test(archivo + ': una sesion corrupta vuelve al login', () => {
         const { contexto, valores } = preparar(archivo);
         valores.set('rutas_historia_sesion', '{roto');

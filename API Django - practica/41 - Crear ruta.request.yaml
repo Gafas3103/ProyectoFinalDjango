@@ -1,0 +1,13 @@
+$kind: http-request
+url: '{{base_url}}/api/rutas/'
+method: POST
+order: 41000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"nombre\": \"Ruta {{run_id}}\",\n  \"municipio\": \"Municipio de ejemplo\",\n  \"duracion_minutos\": 90,\n  \"descripcion\": \"Ruta ficticia para comprobar el tercer modulo de turismo cultural.\",\n  \"lugares\": [\n    {{lugar_id}}\n  ]\n}"
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Ruta creada\", () => pm.response.to.have.status(201));\nif (pm.response.code === 201) pm.collectionVariables.set(\"ruta_id\", pm.response.json().id);"
+  language: text/javascript

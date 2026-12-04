@@ -33,6 +33,10 @@
       "value": ""
     },
     {
+      "key": "ruta_id",
+      "value": ""
+    },
+    {
       "key": "ensayo",
       "value": "Ensayo1"
     }
@@ -304,7 +308,161 @@
       }
     },
     {
-      "name": "13 Desactivar lugar - espera 204",
+      "name": "13 Crear ruta - espera 201",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/rutas/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ruta Demo {{ensayo}}\",\n  \"municipio\": \"Municipio de ejemplo\",\n  \"duracion_minutos\": 90,\n  \"descripcion\": \"Ruta ficticia para demostrar el tercer avance de turismo cultural.\",\n  \"lugares\": [{{lugar_id}}]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "14 Listar rutas - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/rutas/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "15 Consultar ruta - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/rutas/{{ruta_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "16 Actualizar ruta - espera 200",
+      "request": {
+        "method": "PATCH",
+        "url": {
+          "raw": "{{base_url}}/api/rutas/{{ruta_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"duracion_minutos\": 120\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "17 Ruta sin lugares - espera 400",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/rutas/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ruta sin lugares\",\n  \"municipio\": \"Municipio de ejemplo\",\n  \"duracion_minutos\": 30,\n  \"descripcion\": \"Esta ruta no debe crearse porque no tiene paradas.\",\n  \"lugares\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "18 Desactivar ruta - espera 204",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/api/rutas/{{ruta_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "19 Ver ruta inactiva - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/rutas/{{ruta_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "20 Desactivar lugar - espera 204",
       "request": {
         "method": "DELETE",
         "url": {
@@ -320,7 +478,7 @@
       }
     },
     {
-      "name": "14 Ver lugar inactivo - espera 200",
+      "name": "21 Ver lugar inactivo - espera 200",
       "request": {
         "method": "GET",
         "url": {
@@ -336,7 +494,7 @@
       }
     },
     {
-      "name": "15 Renovar access - espera 200",
+      "name": "22 Renovar access - espera 200",
       "request": {
         "method": "POST",
         "url": {

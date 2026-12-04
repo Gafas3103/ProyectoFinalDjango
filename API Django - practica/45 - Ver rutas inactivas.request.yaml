@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/rutas/?incluir_inactivas=1'
+method: GET
+order: 45000
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Incluye inactivas\", () => pm.response.to.have.status(200));"
+  language: text/javascript

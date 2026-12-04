@@ -37,3 +37,9 @@ body { background: var(--fondo); color: var(--tinta); font-family: system-ui, sa
 .descripcion { white-space: pre-wrap; overflow-wrap: anywhere; }
 .pie { border-top: 1px solid #dce1d8; margin-top: 40px; padding-top: 20px; padding-bottom: 25px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: #6c796e; font-size: .73rem; }
 @media (max-width: 575px) { .tarjeta { padding: 19px; } .presentacion { padding-left: 15px; } .table th, .table td { white-space: nowrap; } }
+
+/* paradas de una ruta */
+.paradas { padding-left: 1.4rem; }
+.paradas li { padding: 6px 0; border-bottom: 1px solid #e8ebe4; }
+.paradas li > span:first-child { margin-right: 10px; }
+.paradas .acciones { display: inline-flex; gap: 5px; float: right; }
