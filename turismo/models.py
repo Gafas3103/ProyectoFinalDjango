@@ -1,3 +1,6 @@
+from django.conf import settings
+from django.db.models import Q, Sum
+from django.db.models.functions import Coalesce
 from django.core.validators import RegexValidator, MinLengthValidator, MinValueValidator, MaxValueValidator
 from django.db import models
 
@@ -96,3 +99,27 @@ class EventoCultural(models.Model):
     def __str__(self):
         return self.nombre
 
+
+# cupos que ocupan las reservas confirmadas de un evento
+def cupos_ocupados_evento(evento):
+    return evento.reserva_set.filter(activo=True).aggregate(total=Coalesce(Sum('cantidad'), 0))['total']
+
+
+class Reserva(models.Model):
+    ESTADOS = [('confirmada', 'Confirmada'), ('cancelada', 'Cancelada')]
+    evento = models.ForeignKey(EventoCultural, on_delete=models.PROTECT)
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    cantidad = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(10)])
+    estado = models.CharField(max_length=12, choices=ESTADOS, default='confirmada')
+    creada = models.DateTimeField(auto_now_add=True)
+    activo = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['-creada', '-id']
+        constraints = [
+            # una sola reserva confirmada por persona y evento
+            models.UniqueConstraint(fields=['evento', 'usuario'], condition=Q(activo=True), name='una_reserva_activa_por_evento'),
+        ]
+
+    def __str__(self):
+        return f'{self.usuario_id} · {self.evento_id} · {self.cantidad}'

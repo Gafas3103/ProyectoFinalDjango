@@ -56,4 +56,6 @@ class EventosService:
         return self.repository.actualizar(evento, **data)
 
     def desactivar(self, evento):
+        if self.repository.tiene_reservas(evento):
+            raise ValueError('El evento tiene reservas confirmadas. Cancelalas antes de desactivarlo.')
         self.repository.desactivar(evento)

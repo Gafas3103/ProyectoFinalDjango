@@ -41,6 +41,10 @@
       "value": ""
     },
     {
+      "key": "reserva_id",
+      "value": ""
+    },
+    {
       "key": "ensayo",
       "value": "Ensayo1"
     }
@@ -588,7 +592,145 @@
       }
     },
     {
-      "name": "25 Desactivar evento - espera 204",
+      "name": "25 Crear reserva - espera 201",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/reservas/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"evento\": {{evento_id}},\n  \"cantidad\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "26 Listar reservas - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/reservas/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "27 Cambiar cantidad - espera 200",
+      "request": {
+        "method": "PATCH",
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{reserva_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cantidad\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "28 Cantidad mayor a 10 - espera 400",
+      "request": {
+        "method": "PATCH",
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{reserva_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cantidad\": 11\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "29 Cancelar reserva - espera 204",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{reserva_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "30 Cancelar otra vez - espera 204 sin liberar cupos",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{reserva_id}}/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "31 Desactivar evento - espera 204",
       "request": {
         "method": "DELETE",
         "url": {
@@ -604,7 +746,7 @@
       }
     },
     {
-      "name": "26 Desactivar lugar - espera 204",
+      "name": "32 Desactivar lugar - espera 204",
       "request": {
         "method": "DELETE",
         "url": {
@@ -620,7 +762,7 @@
       }
     },
     {
-      "name": "27 Ver lugar inactivo - espera 200",
+      "name": "33 Ver lugar inactivo - espera 200",
       "request": {
         "method": "GET",
         "url": {
@@ -636,7 +778,7 @@
       }
     },
     {
-      "name": "28 Renovar access - espera 200",
+      "name": "34 Renovar access - espera 200",
       "request": {
         "method": "POST",
         "url": {

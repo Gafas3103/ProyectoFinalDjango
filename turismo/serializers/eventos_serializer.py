@@ -1,6 +1,6 @@
 from django.utils import timezone
 from rest_framework import serializers
-from turismo.models import EventoCultural
+from turismo.models import EventoCultural, cupos_ocupados_evento
 
 
 # clases
@@ -18,7 +18,9 @@ class EventoSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'activo']
 
     def get_cupos_ocupados(self, evento):
-        return self.context.get('ocupados', {}).get(evento.pk, 0)
+        # las consultas del repositorio ya traen el total; si no, se calcula
+        ocupados = getattr(evento, 'ocupados', None)
+        return cupos_ocupados_evento(evento) if ocupados is None else ocupados
 
     def get_cupos_disponibles(self, evento):
         return max(evento.cupos_totales - self.get_cupos_ocupados(evento), 0)

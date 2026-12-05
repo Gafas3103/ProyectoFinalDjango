@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/reservas/{{reserva_id}}/'
+method: GET
+order: 62000
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Reserva consultada\", () => pm.response.to.have.status(200));"
+  language: text/javascript

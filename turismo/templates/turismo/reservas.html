@@ -1,0 +1,68 @@
+{% extends 'turismo/base.html' %}
+{% load static %}
+{% block titulo %}Reservas{% endblock %}
+{% block script %}<script src="{% static 'turismo/reservas.js' %}" defer></script>{% endblock %}
+{% block frase %}Reserva tu lugar en la historia.{% endblock %}
+{% block introduccion %}Aparta cupos en los eventos culturales de tu comunidad y administra tus reservas.{% endblock %}
+
+{% block contenido %}
+<section id="panel" hidden>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <div>
+            <span class="etiqueta">PARTICIPA</span>
+            <h2 class="h3 mt-1 mb-1">Reservas</h2>
+            <p id="resumen" class="text-secondary mb-0" aria-live="polite"></p>
+        </div>
+        <button id="recargar" class="btn btn-outline-primary btn-sm">Actualizar lista</button>
+    </div>
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-4">
+            <section class="tarjeta">
+                <span class="numero-paso">01 / RESERVA</span>
+                <h3 id="titulo-form" class="h5 mt-2">Reservar cupos</h3>
+                <p class="text-secondary small">La reserva queda a nombre de tu cuenta.</p>
+                <form id="form-reserva">
+                    <div class="mb-3">
+                        <label class="form-label" for="evento">Evento *</label>
+                        <select id="evento" class="form-select" aria-describedby="ayuda-evento" required></select>
+                        <div id="ayuda-evento" class="form-text">Solo aparecen eventos próximos y activos.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="cantidad">Cantidad de cupos *</label>
+                        <input id="cantidad" class="form-control" type="number" min="1" max="10" step="1" value="1" aria-describedby="ayuda-cantidad" required>
+                        <div id="ayuda-cantidad" class="form-text">Máximo 10 cupos por reserva.</div>
+                    </div>
+                    <p id="total" class="fw-semibold" aria-live="polite"></p>
+                    <p class="small text-secondary">* Campos obligatorios</p>
+                    <div class="d-flex gap-2">
+                        <button id="guardar" class="btn btn-primary flex-grow-1" type="submit">Confirmar reserva</button>
+                        <button id="cancelar-edicion" class="btn btn-outline-secondary" type="button" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+        <div class="col-lg-8">
+            <section class="tarjeta">
+                <span class="numero-paso">02 / MIS RESERVAS</span>
+                <h3 class="h5 mt-2 mb-3">Reservas registradas</h3>
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+                    <span id="cantidad-reservas" class="small text-secondary" aria-live="polite"></span>
+                    <label class="form-check small mb-0">
+                        <input id="ver-canceladas" class="form-check-input" type="checkbox">
+                        Mostrar también canceladas
+                    </label>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <caption class="visually-hidden">Listado de reservas</caption>
+                        <thead><tr><th>Evento</th><th>Cupos</th><th>Estado</th><th>Acciones</th></tr></thead>
+                        <tbody id="lista"></tbody>
+                    </table>
+                </div>
+                <p id="vacio" class="vacio mb-0" hidden>Aún no tienes reservas. Elige un evento en el formulario.</p>
+                <p class="small text-secondary mt-3 mb-0">Al cancelar una reserva se liberan sus cupos y el registro se conserva.</p>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}
