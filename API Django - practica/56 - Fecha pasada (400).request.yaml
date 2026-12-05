@@ -1,0 +1,13 @@
+$kind: http-request
+url: '{{base_url}}/api/eventos/'
+method: POST
+order: 56000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"nombre\": \"Evento pasado\",\n  \"descripcion\": \"Evento ficticio para comprobar el cuarto modulo de turismo cultural.\",\n  \"lugar\": {{lugar_id}},\n  \"tradicion\": null,\n  \"fecha_hora\": \"2020-01-01T18:00:00-05:00\",\n  \"cupos_totales\": 40,\n  \"precio\": \"15000.00\"\n}"
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Rechaza fecha pasada\", () => pm.response.to.have.status(400));"
+  language: text/javascript

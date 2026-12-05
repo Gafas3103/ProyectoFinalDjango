@@ -6,6 +6,7 @@ from customers.models import Customer, TypeDocument
 @admin.register(TypeDocument)
 class TypeDocumentAdmin(admin.ModelAdmin):
     list_display = ['type_id', 'type_name']
+    search_fields = ['type_name']
 
 
 @admin.register(Customer)

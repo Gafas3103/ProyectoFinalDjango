@@ -1,0 +1,18 @@
+$kind: http-request
+url: '{{base_url}}/api/tradiciones/'
+method: POST
+order: 31000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"nombre\": \"Tradicion {{run_id}}\",\n  \"municipio\": \"Municipio\
+    \ de ejemplo\",\n  \"tipo\": \"artesania\",\n  \"epoca\": \"Todo el año\",\n \
+    \ \"lugar\": null,\n  \"descripcion\": \"Tradicion ficticia para comprobar el\
+    \ segundo modulo de turismo cultural.\"\n}"
+scripts:
+- type: afterResponse
+  code: 'pm.test("Tradicion creada", () => pm.response.to.have.status(201));
+
+    if (pm.response.code === 201) pm.collectionVariables.set("tradicion_id", pm.response.json().id);'
+  language: text/javascript

@@ -1,0 +1,102 @@
+{% extends 'turismo/base.html' %}
+{% load static %}
+{% block titulo %}Tradiciones locales{% endblock %}
+{% block script %}<script src="{% static 'turismo/tradiciones.js' %}" defer></script>{% endblock %}
+{% block frase %}Las tradiciones nos conectan.{% endblock %}
+{% block introduccion %}Conservemos las costumbres, los saberes y las celebraciones de nuestra comunidad.{% endblock %}
+
+{% block contenido %}
+<section id="panel" hidden>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <div>
+            <span class="etiqueta">MEMORIA DE LA COMUNIDAD</span>
+            <h2 class="h3 mt-1 mb-1">Tradiciones locales</h2>
+            <p id="resumen" class="text-secondary mb-0" aria-live="polite"></p>
+        </div>
+        <button id="recargar" class="btn btn-outline-primary btn-sm">Actualizar lista</button>
+    </div>
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-4">
+            <section class="tarjeta">
+                <span class="numero-paso">01 / REGISTRO</span>
+                <h3 id="titulo-form" class="h5 mt-2">Agregar una tradición</h3>
+                <p class="text-secondary small">Cuenta qué se hace, dónde y por qué es importante.</p>
+                <form id="form-tradicion">
+                    <div class="mb-3">
+                        <label class="form-label" for="nombre">Nombre de la tradición *</label>
+                        <input id="nombre" class="form-control" maxlength="140" placeholder="Ej. Encuentro de saberes" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="tipo">Tipo de tradición *</label>
+                        <select id="tipo" class="form-select" required>
+                            <option value="">Selecciona un tipo</option>
+                            <option value="danza">Danza y música</option>
+                            <option value="gastronomia">Gastronomía</option>
+                            <option value="artesania">Artesanía</option>
+                            <option value="celebracion">Celebración</option>
+                            <option value="relato">Relato oral</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="lugar">Lugar asociado <span class="text-secondary small">(opcional)</span></label>
+                        <select id="lugar" class="form-select" aria-describedby="ayuda-lugar"><option value="">Sin lugar asociado</option></select>
+                        <div id="ayuda-lugar" class="form-text">Al elegir un lugar se completa su municipio.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="municipio">Municipio *</label>
+                        <input id="municipio" class="form-control" maxlength="100" placeholder="Ej. Tu municipio" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="epoca">Época o frecuencia <span class="text-secondary small">(opcional)</span></label>
+                        <input id="epoca" class="form-control" maxlength="100" placeholder="Ej. Todo el año">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="descripcion">Descripción *</label>
+                        <textarea id="descripcion" class="form-control" rows="4" minlength="20" maxlength="2000" aria-describedby="ayuda-descripcion" required></textarea>
+                        <div id="ayuda-descripcion" class="form-text">Escribe entre 20 y 2000 caracteres.</div>
+                    </div>
+                    <p class="small text-secondary">* Campos obligatorios</p>
+                    <div class="d-flex gap-2">
+                        <button id="guardar" class="btn btn-primary flex-grow-1" type="submit">Guardar tradición</button>
+                        <button id="cancelar" class="btn btn-outline-secondary" type="button" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+        <div class="col-lg-8">
+            <section class="tarjeta">
+                <span class="numero-paso">02 / DESCUBRIR</span>
+                <h3 class="h5 mt-2 mb-3">Tradiciones registradas</h3>
+                <label class="visually-hidden" for="buscar">Buscar tradición, tipo o municipio</label>
+                <input id="buscar" class="form-control mb-3" type="search" placeholder="Buscar tradición, tipo o municipio">
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+                    <span id="cantidad" class="small text-secondary" aria-live="polite"></span>
+                    <label class="form-check small mb-0">
+                        <input id="ver-inactivas" class="form-check-input" type="checkbox">
+                        Mostrar también inactivas
+                    </label>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <caption class="visually-hidden">Listado de tradiciones locales</caption>
+                        <thead><tr><th>Tradición</th><th>Municipio</th><th>Estado</th><th>Acciones</th></tr></thead>
+                        <tbody id="lista"></tbody>
+                    </table>
+                </div>
+                <p id="vacio" class="vacio mb-0" hidden>Aún no hay tradiciones. Registra la primera con el formulario.</p>
+                <p class="small text-secondary mt-3 mb-0">Las tradiciones desactivadas conservan su información.</p>
+            </section>
+            <section id="detalle" class="tarjeta mt-4" hidden aria-labelledby="detalle-titulo">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <h3 id="detalle-titulo" class="h5"></h3>
+                    <button id="cerrar-detalle" class="btn btn-outline-secondary btn-sm">Cerrar</button>
+                </div>
+                <p id="detalle-ubicacion" class="text-secondary mb-2"></p>
+                <p id="detalle-lugar" class="text-secondary mb-2"></p>
+                <p id="detalle-epoca" class="text-secondary"></p>
+                <p id="detalle-descripcion" class="descripcion mb-0"></p>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

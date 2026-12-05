@@ -9,6 +9,8 @@ variables:
   type_id: ''
   customer_id: ''
   run_id: ''
+  lugar_id: ''
+  tradicion_id: ''
 auth:
 - id: 64421efd-696c-486a-9a34-6e4bb104ffe5
   type: bearer

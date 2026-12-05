@@ -1,0 +1,17 @@
+$kind: http-request
+url: '{{base_url}}/api/lugares/'
+method: POST
+order: 21000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"nombre\": \"Lugar cultural {{run_id}}\",\n  \"municipio\": \"Municipio\
+    \ de ejemplo\",\n  \"direccion\": \"Direccion de ejemplo\",\n  \"descripcion\"\
+    : \"Registro ficticio para probar la API de lugares culturales.\"\n}"
+scripts:
+- type: afterResponse
+  code: 'pm.test("Lugar creado", () => pm.response.to.have.status(201));
+
+    if (pm.response.code === 201) pm.collectionVariables.set("lugar_id", pm.response.json().id);'
+  language: text/javascript

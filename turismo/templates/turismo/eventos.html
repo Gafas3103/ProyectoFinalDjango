@@ -1,0 +1,103 @@
+{% extends 'turismo/base.html' %}
+{% load static %}
+{% block titulo %}Eventos culturales{% endblock %}
+{% block script %}<script src="{% static 'turismo/eventos.js' %}" defer></script>{% endblock %}
+{% block frase %}Vive la cultura de tu comunidad.{% endblock %}
+{% block introduccion %}Programa encuentros, talleres y celebraciones en los lugares culturales y controla sus cupos.{% endblock %}
+
+{% block contenido %}
+<section id="panel" hidden>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <div>
+            <span class="etiqueta">AGENDA CULTURAL</span>
+            <h2 class="h3 mt-1 mb-1">Eventos culturales</h2>
+            <p id="resumen" class="text-secondary mb-0" aria-live="polite"></p>
+        </div>
+        <button id="recargar" class="btn btn-outline-primary btn-sm">Actualizar lista</button>
+    </div>
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-4">
+            <section class="tarjeta">
+                <span class="numero-paso">01 / PROGRAMACIÓN</span>
+                <h3 id="titulo-form" class="h5 mt-2">Programar un evento</h3>
+                <p class="text-secondary small">Define dónde, cuándo y cuántas personas pueden asistir.</p>
+                <form id="form-evento">
+                    <div class="mb-3">
+                        <label class="form-label" for="nombre">Nombre del evento *</label>
+                        <input id="nombre" class="form-control" maxlength="140" placeholder="Ej. Noche de relatos" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="lugar">Lugar *</label>
+                        <select id="lugar" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="tradicion">Tradición relacionada <span class="text-secondary small">(opcional)</span></label>
+                        <select id="tradicion" class="form-select" aria-describedby="ayuda-tradicion"></select>
+                        <div id="ayuda-tradicion" class="form-text">Solo aparecen las tradiciones del municipio del lugar.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="fecha">Fecha y hora *</label>
+                        <input id="fecha" class="form-control" type="datetime-local" required>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label" for="cupos">Cupos *</label>
+                            <input id="cupos" class="form-control" type="number" min="1" max="10000" step="1" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="precio">Precio (COP) *</label>
+                            <input id="precio" class="form-control" type="number" min="0" step="0.01" value="0" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="descripcion">Descripción *</label>
+                        <textarea id="descripcion" class="form-control" rows="4" minlength="20" maxlength="2000" aria-describedby="ayuda-descripcion" required></textarea>
+                        <div id="ayuda-descripcion" class="form-text">Escribe entre 20 y 2000 caracteres.</div>
+                    </div>
+                    <p class="small text-secondary">* Campos obligatorios</p>
+                    <div class="d-flex gap-2">
+                        <button id="guardar" class="btn btn-primary flex-grow-1" type="submit">Guardar evento</button>
+                        <button id="cancelar" class="btn btn-outline-secondary" type="button" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+        <div class="col-lg-8">
+            <section class="tarjeta">
+                <span class="numero-paso">02 / AGENDA</span>
+                <h3 class="h5 mt-2 mb-3">Eventos registrados</h3>
+                <label class="visually-hidden" for="buscar">Buscar evento o lugar</label>
+                <input id="buscar" class="form-control mb-3" type="search" placeholder="Buscar evento o lugar">
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+                    <span id="cantidad" class="small text-secondary" aria-live="polite"></span>
+                    <label class="form-check small mb-0">
+                        <input id="ver-inactivos" class="form-check-input" type="checkbox">
+                        Mostrar también inactivos
+                    </label>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <caption class="visually-hidden">Listado de eventos culturales</caption>
+                        <thead><tr><th>Evento</th><th>Lugar</th><th>Estado</th><th>Acciones</th></tr></thead>
+                        <tbody id="lista"></tbody>
+                    </table>
+                </div>
+                <p id="vacio" class="vacio mb-0" hidden>Aún no hay eventos. Programa el primero con el formulario.</p>
+                <p class="small text-secondary mt-3 mb-0">Los eventos desactivados conservan su información.</p>
+            </section>
+            <section id="detalle" class="tarjeta mt-4" hidden aria-labelledby="detalle-titulo">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <h3 id="detalle-titulo" class="h5"></h3>
+                    <button id="cerrar-detalle" class="btn btn-outline-secondary btn-sm">Cerrar</button>
+                </div>
+                <p id="detalle-fecha" class="text-secondary mb-2"></p>
+                <p id="detalle-lugar" class="text-secondary mb-2"></p>
+                <p id="detalle-tradicion" class="text-secondary mb-2"></p>
+                <p id="detalle-cupos" class="text-secondary mb-2"></p>
+                <div class="barra-cupos mb-3" aria-hidden="true"><span id="detalle-barra"></span></div>
+                <p id="detalle-descripcion" class="descripcion mb-0"></p>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

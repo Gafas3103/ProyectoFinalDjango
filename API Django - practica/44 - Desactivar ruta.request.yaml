@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/rutas/{{ruta_id}}/'
+method: DELETE
+order: 44000
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Desactivada\", () => pm.response.to.have.status(204));"
+  language: text/javascript

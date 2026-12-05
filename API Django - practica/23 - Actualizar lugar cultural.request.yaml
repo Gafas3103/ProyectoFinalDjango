@@ -1,0 +1,11 @@
+$kind: http-request
+url: '{{base_url}}/api/lugares/{{lugar_id}}/'
+method: PUT
+order: 23000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"nombre\": \"Lugar cultural {{run_id}}\",\n  \"municipio\": \"Municipio\
+    \ de ejemplo\",\n  \"direccion\": \"Direccion actualizada\",\n  \"descripcion\"\
+    : \"Descripcion actualizada del lugar cultural de ejemplo para la prueba.\"\n}"
