@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/reservas/{{reserva_id}}/'
+method: DELETE
+order: 65000
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Cancelada\", () => pm.response.to.have.status(204));"
+  language: text/javascript

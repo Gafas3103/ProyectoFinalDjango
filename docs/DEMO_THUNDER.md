@@ -213,7 +213,7 @@ Selecciona `thunder/Turismo.postman_environment.json`.
 En Env abre "Turismo local", completa sus valores y activa ese entorno.
 Las URLs y cuerpos usan variables. Configura en ese entorno local de Thunder:
 base_url=http://127.0.0.1:8001, usuario, clave, token, refresh, lugar_id,
-tradicion_id, ruta_id, evento_id y ensayo=Ensayo1. Actualiza token/refresh tras el login y los ID tras crear.
+tradicion_id, ruta_id, evento_id, reserva_id y ensayo=Ensayo1. Actualiza token/refresh tras el login y los ID tras crear.
 Activa el entorno antes de enviar peticiones.
 En tu equipo ya estan importadas la coleccion "Turismo - presentacion" y el entorno
 "Turismo local". La peticion 02 se comprobo en Thunder y responde 401 sin token,

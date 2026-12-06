@@ -4,7 +4,8 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from customers.api.customers_api import CustomerApi, CustomerDetailApi, CustomerSearchApi
 from customers.api.typedocument_api import TypeDocumentApi, TypeDocumentDetailApi
 from turismo.api.lugares_api import LugarListApi, LugarDetailApi
-from turismo.views import inicio, tradiciones, rutas, eventos
+from turismo.views import inicio, tradiciones, rutas, eventos, reservas
+from turismo.api.reservas_api import ReservaListApi, ReservaDetailApi
 from turismo.api.eventos_api import EventoListApi, EventoDetailApi
 from turismo.api.rutas_api import RutaListApi, RutaDetailApi
 from turismo.api.tradiciones_api import TradicionListApi, TradicionDetailApi
@@ -19,6 +20,9 @@ urlpatterns = [
     path('eventos/', eventos, name='eventos-pantalla'),
     path('api/eventos/', EventoListApi.as_view(), name='eventos'),
     path('api/eventos/<int:id>/', EventoDetailApi.as_view(), name='evento-detail'),
+    path('reservas/', reservas, name='reservas-pantalla'),
+    path('api/reservas/', ReservaListApi.as_view(), name='reservas'),
+    path('api/reservas/<int:id>/', ReservaDetailApi.as_view(), name='reserva-detail'),
     path('rutas/', rutas, name='rutas-pantalla'),
     path('api/rutas/', RutaListApi.as_view(), name='rutas'),
     path('api/rutas/<int:id>/', RutaDetailApi.as_view(), name='ruta-detail'),

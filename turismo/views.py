@@ -16,3 +16,7 @@ def rutas(request):
 
 def eventos(request):
     return render(request, 'turismo/eventos.html')
+
+
+def reservas(request):
+    return render(request, 'turismo/reservas.html')

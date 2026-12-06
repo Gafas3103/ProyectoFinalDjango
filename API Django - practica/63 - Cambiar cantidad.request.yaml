@@ -1,0 +1,13 @@
+$kind: http-request
+url: '{{base_url}}/api/reservas/{{reserva_id}}/'
+method: PATCH
+order: 63000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"cantidad\": 3\n}"
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Cantidad actualizada\", () => pm.response.to.have.status(200));"
+  language: text/javascript

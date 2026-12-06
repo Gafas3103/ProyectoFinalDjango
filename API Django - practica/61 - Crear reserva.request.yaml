@@ -1,0 +1,13 @@
+$kind: http-request
+url: '{{base_url}}/api/reservas/'
+method: POST
+order: 61000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"evento\": {{evento_id}},\n  \"cantidad\": 2\n}"
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Reserva creada\", () => pm.response.to.have.status(201));\nif (pm.response.code === 201) pm.collectionVariables.set(\"reserva_id\", pm.response.json().id);"
+  language: text/javascript

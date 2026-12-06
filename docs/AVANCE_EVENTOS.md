@@ -18,10 +18,11 @@ realizado (la fecha ya paso).
 - El lugar debe estar activo al programar; si ya estaba y luego se desactiva, se conserva.
 - La tradicion es opcional, debe estar activa al relacionarla y ser del mismo municipio del lugar.
 - No se repite nombre, lugar y fecha (sin importar mayusculas ni espacios, incluye inactivos).
-- No se puede dejar menos cupos que los ocupados por reservas.
+- No se puede dejar menos cupos que los ocupados por reservas confirmadas.
+- Un evento con reservas confirmadas no se desactiva hasta cancelarlas.
 - No se edita un evento inactivo. DELETE lo desactiva; el administrador no lo borra.
 - Un lugar o una tradicion con eventos no puede cambiar de municipio.
-- Pendiente de definir: que pasa con las reservas de un evento que se cancela.
+- Pendiente de definir: si cancelar un evento debe cancelar sus reservas automaticamente.
 
 ## API (requiere JWT)
 

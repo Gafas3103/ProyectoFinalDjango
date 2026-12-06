@@ -58,5 +58,8 @@ class EventoDetailApi(APIView):
         evento = service.buscar(id)
         if evento is None:
             return Response({'detail': 'Evento no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
-        service.desactivar(evento)
+        try:
+            service.desactivar(evento)
+        except ValueError as error:
+            return Response({'detail': str(error)}, status=status.HTTP_400_BAD_REQUEST)
         return Response(status=status.HTTP_204_NO_CONTENT)

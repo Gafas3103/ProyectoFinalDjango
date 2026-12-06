@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/reservas/?incluir_canceladas=1'
+method: GET
+order: 66000
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Incluye canceladas\", () => pm.response.to.have.status(200));"
+  language: text/javascript
