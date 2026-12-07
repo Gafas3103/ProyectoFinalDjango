@@ -3,6 +3,17 @@
 Guía para entender, instalar, ejecutar, probar y explicar el proyecto, paso a paso.
 Está escrita para alguien que empieza: cada comando va con su explicación y cada archivo con su propósito.
 
+> **Importante: esta guía describe el estado de la rama `main` (commit `fb03f43`, 6 de diciembre de 2026).**
+> `main` ya incluye rutas, eventos y reservas (Alejandro Rivera). La rama `cristian-serrano`, de donde nació `palencia-florez`,
+> todavía no los tiene. Para tener todo en tu copia, ejecuta antes de empezar:
+>
+> ```powershell
+> git fetch origin
+> git merge origin/main
+> ```
+>
+> Si Git avisa de conflictos, resuélvelos conservando los cambios de todos; no uses `force push`.
+
 Contenido:
 
 1. De qué trata el proyecto
@@ -20,14 +31,17 @@ Contenido:
 
 ## 1. De qué trata el proyecto
 
-**Rutas con Historia** es una aplicación web de turismo cultural. Permite registrar y consultar los lugares y las
-tradiciones de una comunidad, y más adelante rutas, eventos, reservas y reseñas.
+**Rutas con Historia** es una aplicación web de turismo cultural. Permite registrar y consultar los lugares, tradiciones,
+rutas, eventos y reservas de una comunidad. Falta el módulo de reseñas.
 
-Lo que ya existe:
+Lo que ya existe en `main`:
 
 - Inicio de sesión con token JWT.
 - Módulo **Lugares culturales**: crear, consultar, editar y desactivar, con validaciones.
 - Módulo **Tradiciones locales**: lo mismo, con un tipo y un lugar opcional.
+- Módulo **Rutas culturales**: recorridos que agrupan varios lugares en orden.
+- Módulo **Eventos culturales**: actividades con fecha, cupos y precio, ligadas a un lugar.
+- Módulo **Reservas**: cada usuario reserva cupos de un evento, con control de capacidad.
 - Pantallas HTML con JavaScript y Bootstrap.
 - Pruebas automáticas del backend y de JavaScript.
 
@@ -157,9 +171,12 @@ Cada computador crea sus propios usuarios; la base local no se sube a Git.
 ```powershell
 python manage.py cargar_lugares_demo
 python manage.py cargar_tradiciones_demo
+python manage.py cargar_rutas_demo
+python manage.py cargar_eventos_demo
 ```
 
-Son comandos propios del proyecto. Crean registros ficticios y no los duplican si los repites.
+Son comandos propios del proyecto y deben ir en ese orden: las rutas necesitan lugares, y los eventos necesitan lugares y tradiciones.
+Crean registros ficticios y no los duplican si los repites.
 
 ### 3.9 Encender el servidor
 
@@ -175,6 +192,9 @@ Deja esa terminal abierta mientras uses la aplicación. El número es el puerto.
 | --- | --- |
 | `http://127.0.0.1:8001/` | Lugares culturales |
 | `http://127.0.0.1:8001/tradiciones/` | Tradiciones locales |
+| `http://127.0.0.1:8001/rutas/` | Rutas culturales |
+| `http://127.0.0.1:8001/eventos/` | Eventos culturales |
+| `http://127.0.0.1:8001/reservas/` | Reservas |
 | `http://127.0.0.1:8001/admin/` | Administrador de Django |
 
 Para apagar el servidor, pulsa `Ctrl + C` en su terminal.
@@ -191,8 +211,11 @@ Todas llevan barra final `/`.
 | `/api/lugares/ID/` | GET, PUT, PATCH, DELETE |
 | `/api/tradiciones/` | GET listar, POST crear |
 | `/api/tradiciones/ID/` | GET, PUT, PATCH, DELETE |
+| `/api/rutas/` y `/api/rutas/ID/` | Igual que los anteriores |
+| `/api/eventos/` y `/api/eventos/ID/` | Igual que los anteriores |
+| `/api/reservas/` y `/api/reservas/ID/` | GET, POST; en el detalle GET, PUT, PATCH y DELETE (cancela) |
 
-Opciones: `?incluir_inactivos=1` en lugares y `?incluir_inactivas=1` en tradiciones.
+Opciones: `?incluir_inactivos=1` en lugares y eventos, `?incluir_inactivas=1` en tradiciones y rutas, y `?incluir_canceladas=1` en reservas.
 Las operaciones de turismo necesitan el encabezado `Authorization: Bearer TU_ACCESS`.
 
 ---
@@ -224,8 +247,12 @@ node --test tests/sesion.test.cjs
 ```
 Corre las pruebas de JavaScript con Node.
 
-Resultado esperado de la última revisión: 62 pruebas de Django aprobadas (43 de API y reglas, 19 unitarias) y 8 de JavaScript.
-Cada módulo nuevo agrega pruebas, así que el número cambiará.
+Resultado de la última revisión, con `main` y el archivo `test_unitarias.py` juntos: **138 pruebas de Django aprobadas, 1 omitida**
+(la omitida es la de concurrencia de reservas, que solo se puede ejecutar en PostgreSQL) y **20 de JavaScript aprobadas**.
+Solo con `main`, sin `test_unitarias.py`, son 119 de Django. Cada módulo nuevo agrega pruebas, así que el número cambiará.
+
+Las pruebas unitarias aisladas que ya trae `main` están en `test_rutas.py`, `test_eventos.py` y `test_reservas.py`
+(clases `...ServiceUnitTests`, con repositorio falso y fecha inyectada). `test_unitarias.py` cubre lugares, tradiciones y textos.
 
 ---
 
@@ -339,7 +366,7 @@ ya excluye los principales.
 | `config/settings.py` | Configuración: apps, base de datos, JWT, idioma, zona horaria |
 | `config/urls.py` | Tabla de direcciones: qué vista o API atiende cada URL |
 | `config/wsgi.py`, `config/asgi.py` | Puntos de entrada para servidores web; no se modifican en este avance |
-| `turismo/models.py` | Modelos `LugarCultural` y `Tradicion` |
+| `turismo/models.py` | Modelos `LugarCultural`, `Tradicion`, `RutaCultural`, `ParadaRuta`, `EventoCultural` y `Reserva` |
 | `turismo/textos.py` | Función para comparar nombres sin importar mayúsculas ni espacios |
 | `turismo/serializers/` | Validación y conversión a JSON |
 | `turismo/service/` | Reglas de negocio |
@@ -348,18 +375,19 @@ ya excluye los principales.
 | `turismo/views.py` | Entrega las dos pantallas HTML |
 | `turismo/admin.py` | Administrador de Django, con el borrado físico bloqueado |
 | `turismo/apps.py` | Configuración de la app |
-| `turismo/migrations/` | Historial de cambios de tablas (0001 lugares, 0002 tradiciones) |
-| `turismo/templates/turismo/` | `base.html` (estructura común), `inicio.html` (lugares), `tradiciones.html` |
-| `turismo/static/turismo/` | `lugares.js`, `tradiciones.js`, `estilos.css` y Bootstrap local |
+| `turismo/migrations/` | Historial de cambios de tablas (0001 lugares, 0002 tradiciones, 0003 rutas, 0004 eventos, 0005 reservas) |
+| `turismo/templates/turismo/` | `base.html` (estructura común), `inicio.html` (lugares), `tradiciones.html`, `rutas.html`, `eventos.html`, `reservas.html` |
+| `turismo/static/turismo/` | `lugares.js`, `tradiciones.js`, `rutas.js`, `eventos.js`, `reservas.js`, `estilos.css` y Bootstrap local |
 | `turismo/management/commands/` | Comandos que cargan datos de ejemplo |
 | `turismo/tests.py` | Pruebas de API de lugares |
 | `turismo/test_tradiciones.py` | Pruebas de API de tradiciones |
 | `turismo/test_regresiones.py` | Pruebas de errores ya corregidos |
-| `turismo/test_unitarias.py` | Pruebas unitarias aisladas con mocks |
+| `turismo/test_rutas.py`, `test_eventos.py`, `test_reservas.py` | Pruebas unitarias del servicio (repositorio falso) y de API de cada módulo; en reservas, además, una de concurrencia |
+| `turismo/test_unitarias.py` | Pruebas unitarias aisladas con mocks de lugares, tradiciones y textos |
 | `tests/sesion.test.cjs` | Pruebas de JavaScript con Node |
 | `customers/` | Práctica anterior de clientes y tipos de documento; no pertenece al turismo |
 | `thunder/`, `postman/`, `API Django - practica/` | Peticiones de prueba de la API |
-| `docs/` | Guías: demo de Thunder, revisión de bugs, guion y esta guía |
+| `docs/` | Guías: demo de Thunder, revisión de bugs, `AVANCE_RUTAS.md`, `AVANCE_EVENTOS.md`, `AVANCE_RESERVAS.md`, guion y esta guía |
 
 ---
 
@@ -667,7 +695,51 @@ Cubren: textos, duplicados, lugar inactivo, cambio de municipio, lugar de otro m
   autenticación (401), login JWT, CRUD, regex, descripciones, duplicados, baja lógica y errores 404.
 - `tests/sesion.test.cjs`: ejecuta el JavaScript en un entorno simulado de Node para probar el manejo de sesión, con `sessionStorage` y `fetch` falsos.
 
-### 8.16 `customers/`
+### 8.16 Módulos rutas, eventos y reservas (en `main`)
+
+Siguen el mismo recorrido (API, serializer, servicio, repositorio, modelo) que lugares. Lo nuevo de cada uno:
+
+**Rutas** (`RutaCultural` y `ParadaRuta`): una ruta agrupa varios lugares con un orden. `ParadaRuta` es la tabla intermedia
+(ruta, lugar, orden) y se declara con `ManyToManyField(LugarCultural, through='ParadaRuta')`. Reglas: al menos un lugar, sin repetir
+lugares en la misma ruta, lugares activos y del mismo municipio de la ruta, duración de 1 a 1440 minutos, sin repetir nombre y municipio.
+El `DELETE` desactiva la ruta y conserva sus paradas.
+
+**Eventos** (`EventoCultural`): nombre, descripción, lugar, tradición opcional, `fecha_hora`, `cupos_totales` (1 a 10000) y `precio` (decimal
+con dos posiciones). Reglas: la fecha debe ser futura al programar (se compara como fecha con zona horaria, no como texto), el lugar debe
+estar activo, no se pueden dejar menos cupos que los ocupados por reservas confirmadas, y un evento con reservas confirmadas no se desactiva.
+La respuesta calcula `cupos_ocupados`, `cupos_disponibles` y `realizado`.
+
+**Reservas** (`Reserva`): evento, usuario, cantidad (1 a 10), estado (`confirmada` o `cancelada`), fecha de creación y `activo`.
+
+```python
+def __init__(self, repository=None, ahora=None):
+    self.repository = repository or ReservasRepository()
+    self.ahora = ahora or timezone.now
+```
+El servicio recibe, opcionalmente, un repositorio y una función de fecha. En producción usa los reales; en las pruebas se inyectan unos
+falsos. Esto se llama **inyección de dependencias** y es lo que permite probar sin base de datos y con una fecha fija.
+
+```python
+with self.repository.transaccion():
+    evento = self.repository.bloquear_evento(evento.pk)
+    self.validar_evento(evento)
+    ...
+    self.validar_cupos(evento, cantidad)
+    return self.repository.crear(...)
+```
+- `transaccion()` envuelve todo en `transaction.atomic`: o se guarda todo o no se guarda nada.
+- `bloquear_evento` bloquea la fila del evento (`select_for_update`) mientras se cuentan los cupos. Así dos personas que reservan a la vez
+  no pueden pasarse de los cupos. **Esto solo funciona en PostgreSQL**; SQLite no bloquea filas.
+- `validar_evento` rechaza eventos inactivos o ya realizados.
+- `validar_cupos` calcula `cupos_totales - cupos ocupados` y rechaza si la cantidad pedida es mayor.
+- Una persona solo puede tener una reserva confirmada por evento. Para cambiar cupos se edita la cantidad.
+- `cancelar` es idempotente: repetirlo no cambia nada, así los cupos no se liberan dos veces.
+- El usuario sale siempre de `request.user`; si el cliente envía otro, se ignora. Cada persona ve solo sus reservas y el administrador (`is_staff`) ve todas.
+
+Pendiente declarado por el equipo: la prueba de concurrencia `ReservasSimultaneasTests` (12 hilos, 5 cupos) se omite en SQLite y **no se ha
+ejecutado**. Hay que correrla con PostgreSQL configurado. Tampoco se midieron rendimiento, cobertura ni SonarQube.
+
+### 8.17 `customers/`
 
 Práctica anterior del curso de Django REST con el mismo diseño en capas: `TypeDocument` y `Customer` con correo y documento únicos y
 estado `'1'` o `'0'`. No forma parte de los módulos de turismo, pero se conserva como ejemplo.
@@ -697,10 +769,11 @@ Un módulo termina cuando su API y su pantalla funcionan juntas, las reglas se c
 | --- | --- |
 | Login y renovación JWT | Hecho |
 | Lugares y tradiciones | Hecho, con pantallas y validaciones |
-| Pruebas Django | 62 aprobadas (43 de API y reglas, 19 unitarias) |
-| Pruebas JavaScript | 8 aprobadas |
-| Rutas, eventos, reservas y reseñas | Pendientes |
-| PostgreSQL | Configuración prevista; falta probarlo |
+| Rutas, eventos y reservas | Hecho en `main`, con API, pantalla y pruebas (Alejandro Rivera) |
+| Reseñas | Pendiente |
+| Pruebas Django | 138 aprobadas y 1 omitida (`main` más `test_unitarias.py`) |
+| Pruebas JavaScript | 20 aprobadas |
+| PostgreSQL | Configuración prevista; falta probarlo, y con él la prueba de concurrencia de reservas |
 | Selenium o Cypress | Pendiente |
 | Postman con validaciones automáticas y Newman | Pendiente ampliar |
 | Rendimiento (k6, JMeter o Gatling) | Pendiente |

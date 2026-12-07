@@ -1,5 +1,7 @@
 # Guion de la presentación del avance (5 a 6 minutos)
 
+> Actualizado con el estado de `main` (rutas, eventos y reservas de Alejandro). Antes de presentar: `git fetch origin` y `git merge origin/main`.
+
 Proyecto: **Rutas con Historia**, aplicación web de turismo cultural.
 Integrantes: Cristian Serrano, Alejandro Rivera y Palencia Florez.
 
@@ -31,11 +33,11 @@ Las pruebas no necesitan que el servidor esté encendido.
 ## 1. Qué es el proyecto (40 segundos)
 
 > "Rutas con Historia es una aplicación web de turismo cultural. Sirve para registrar y consultar
-> los lugares y las tradiciones de una comunidad. Tiene una API REST hecha con Django REST
+> los lugares, tradiciones, rutas, eventos y reservas de una comunidad. Tiene una API REST hecha con Django REST
 > Framework, autenticación con JWT, reglas de negocio y pruebas automáticas."
 
 Menciona el alcance final: seis módulos (lugares, tradiciones, rutas, eventos, reservas y reseñas).
-Hoy se presentan **dos módulos terminados** más el login.
+Hoy hay **cinco módulos terminados** más el login (falta reseñas). Si no te da el tiempo, muestra a fondo lugares y tradiciones y recorre rápido rutas, eventos y reservas en `/rutas/`, `/eventos/` y `/reservas/` (carga los datos con `cargar_rutas_demo` y `cargar_eventos_demo`).
 
 ---
 
@@ -83,8 +85,9 @@ python manage.py test
 
 Di:
 
-> "Tenemos 62 pruebas de Django aprobadas: 43 de API y reglas del servicio con base de datos, y 19
-> unitarias aisladas que usan mocks. Además hay 8 pruebas de JavaScript con Node."
+> "Tenemos 138 pruebas de Django aprobadas y una omitida, la de concurrencia de reservas, que solo
+> corre en PostgreSQL. Incluyen pruebas de API, unitarias del servicio con repositorio falso y unitarias
+> con mocks. Además hay 20 pruebas de JavaScript con Node."
 
 Si hay tiempo, corre solo las unitarias:
 
@@ -98,8 +101,8 @@ Di que además hay una colección de Postman/Thunder con las peticiones de la AP
 
 ## 5. Lo que falta (40 segundos, dilo con honestidad)
 
-> "Todavía no están rutas, eventos, reservas ni reseñas. Falta probar con PostgreSQL, que es
-> obligatorio, y las pruebas funcionales con Selenium o Cypress, las de rendimiento y el análisis
+> "Ya están lugares, tradiciones, rutas, eventos y reservas. Falta el módulo de reseñas. Falta probar
+> con PostgreSQL, que es obligatorio y con el que se ejecutaría la prueba de concurrencia de reservas, y las pruebas funcionales con Selenium o Cypress, las de rendimiento y el análisis
 > con SonarQube. También falta el documento del proyecto."
 
 Plan de siguientes pasos (propuesto, ajústalo con el equipo):
@@ -107,8 +110,8 @@ Plan de siguientes pasos (propuesto, ajústalo con el equipo):
 | Prioridad | Tarea |
 | --- | --- |
 | 1 | Conexión y pruebas con PostgreSQL |
-| 2 | Eventos y rutas culturales |
-| 3 | Reservas, con control de cupos y concurrencia |
+| 2 | Ejecutar la prueba de concurrencia de reservas en PostgreSQL |
+| 3 | Casos de prueba, defectos y cobertura como evidencia |
 | 4 | Reseñas |
 | 5 | Selenium o Cypress, rendimiento y SonarQube |
 | 6 | Documento PDF en APA 7 |
