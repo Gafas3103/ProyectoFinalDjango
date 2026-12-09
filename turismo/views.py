@@ -20,3 +20,7 @@ def eventos(request):
 
 def reservas(request):
     return render(request, 'turismo/reservas.html')
+
+
+def resenas(request):
+    return render(request, 'turismo/resenas.html')

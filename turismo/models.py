@@ -123,3 +123,22 @@ class Reserva(models.Model):
 
     def __str__(self):
         return f'{self.usuario_id} · {self.evento_id} · {self.cantidad}'
+
+
+class Resena(models.Model):
+    # la autoria sale de la reserva: solo reseña quien asistio (reserva confirmada de un evento ya realizado)
+    reserva = models.ForeignKey(Reserva, on_delete=models.PROTECT)
+    calificacion = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    comentario = models.TextField(max_length=1000, validators=[MinLengthValidator(10)])
+    creada = models.DateTimeField(auto_now_add=True)
+    activo = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['-creada', '-id']
+        constraints = [
+            # una sola reseña vigente por reserva
+            models.UniqueConstraint(fields=['reserva'], condition=Q(activo=True), name='una_resena_activa_por_reserva'),
+        ]
+
+    def __str__(self):
+        return f'{self.reserva_id} · {self.calificacion}'

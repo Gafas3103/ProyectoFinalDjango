@@ -1,0 +1,84 @@
+{% extends 'turismo/base.html' %}
+{% load static %}
+{% block titulo %}Reseñas{% endblock %}
+{% block script %}<script src="{% static 'turismo/resenas.js' %}" defer></script>{% endblock %}
+{% block frase %}Cuenta cómo viviste la historia.{% endblock %}
+{% block introduccion %}Deja tu opinión sobre los eventos a los que asististe y lee lo que cuentan otras personas.{% endblock %}
+
+{% block contenido %}
+<section id="panel" hidden>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <div>
+            <span class="etiqueta">OPINA</span>
+            <h2 class="h3 mt-1 mb-1">Reseñas</h2>
+            <p id="resumen" class="text-secondary mb-0" aria-live="polite"></p>
+        </div>
+        <button id="recargar" class="btn btn-outline-primary btn-sm">Actualizar lista</button>
+    </div>
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-4">
+            <section class="tarjeta">
+                <span class="numero-paso">01 / RESEÑA</span>
+                <h3 id="titulo-form" class="h5 mt-2">Escribir una reseña</h3>
+                <p class="text-secondary small">La reseña queda a nombre de tu cuenta.</p>
+                <form id="form-resena">
+                    <div class="mb-3">
+                        <label class="form-label" for="reserva">Evento al que asististe *</label>
+                        <select id="reserva" class="form-select" aria-describedby="ayuda-reserva" required></select>
+                        <div id="ayuda-reserva" class="form-text">Solo aparecen tus reservas confirmadas de eventos que ya se realizaron.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="calificacion">Calificación *</label>
+                        <select id="calificacion" class="form-select" required>
+                            <option value="">Selecciona una calificación</option>
+                            <option value="5">5 · Excelente</option>
+                            <option value="4">4 · Muy bueno</option>
+                            <option value="3">3 · Bueno</option>
+                            <option value="2">2 · Regular</option>
+                            <option value="1">1 · Malo</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="comentario">Comentario *</label>
+                        <textarea id="comentario" class="form-control" rows="4" minlength="10" maxlength="1000" aria-describedby="ayuda-comentario" required></textarea>
+                        <div id="ayuda-comentario" class="form-text"><span id="contador">0</span> de 1000 caracteres. Mínimo 10.</div>
+                    </div>
+                    <p class="small text-secondary">* Campos obligatorios</p>
+                    <div class="d-flex gap-2">
+                        <button id="guardar" class="btn btn-primary flex-grow-1" type="submit">Publicar reseña</button>
+                        <button id="cancelar-edicion" class="btn btn-outline-secondary" type="button" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+        <div class="col-lg-8">
+            <section class="tarjeta">
+                <span class="numero-paso">02 / OPINIONES</span>
+                <h3 class="h5 mt-2 mb-3">Reseñas publicadas</h3>
+                <div class="row g-2 align-items-end mb-3">
+                    <div class="col-md-7">
+                        <label class="form-label small mb-1" for="filtro-evento">Evento</label>
+                        <select id="filtro-evento" class="form-select form-select-sm"></select>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-check small mb-1">
+                            <input id="solo-mias" class="form-check-input" type="checkbox">
+                            Solo mis reseñas
+                        </label>
+                    </div>
+                </div>
+                <p id="cantidad-resenas" class="small text-secondary" aria-live="polite"></p>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <caption class="visually-hidden">Listado de reseñas</caption>
+                        <thead><tr><th>Evento</th><th>Calificación</th><th>Comentario</th><th>Acciones</th></tr></thead>
+                        <tbody id="lista"></tbody>
+                    </table>
+                </div>
+                <p id="vacio" class="vacio mb-0" hidden>Todavía no hay reseñas para esta selección.</p>
+                <p class="small text-secondary mt-3 mb-0">Al eliminar una reseña deja de mostrarse, pero el registro se conserva.</p>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}
