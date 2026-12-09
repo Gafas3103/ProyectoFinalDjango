@@ -1,0 +1,8 @@
+$kind: http-request
+url: '{{base_url}}/api/resenas/?incluir_inactivas=1'
+method: GET
+order: 76000
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Lista con eliminadas 200\", () => pm.response.to.have.status(200));"
+  language: text/javascript

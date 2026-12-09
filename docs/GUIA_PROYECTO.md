@@ -32,7 +32,7 @@ Contenido:
 ## 1. De qué trata el proyecto
 
 **Rutas con Historia** es una aplicación web de turismo cultural. Permite registrar y consultar los lugares, tradiciones,
-rutas, eventos y reservas de una comunidad. Falta el módulo de reseñas.
+rutas, eventos, reservas y reseñas de una comunidad.
 
 Lo que ya existe en `main`:
 
@@ -247,9 +247,9 @@ node --test tests/sesion.test.cjs
 ```
 Corre las pruebas de JavaScript con Node.
 
-Resultado de la última revisión, con `main` y el archivo `test_unitarias.py` juntos: **138 pruebas de Django aprobadas, 1 omitida**
-(la omitida es la de concurrencia de reservas, que solo se puede ejecutar en PostgreSQL) y **20 de JavaScript aprobadas**.
-Solo con `main`, sin `test_unitarias.py`, son 119 de Django. Cada módulo nuevo agrega pruebas, así que el número cambiará.
+Resultado de la última revisión (8 de diciembre de 2026), con `main`, `test_unitarias.py` y el módulo de reseñas juntos:
+**166 pruebas de Django aprobadas, 1 omitida** (la omitida es la de concurrencia de reservas, que solo se puede ejecutar en PostgreSQL)
+y **24 de JavaScript aprobadas**. Solo con `main` y `test_unitarias.py` eran 138 de Django y 20 de JavaScript. Cada módulo nuevo agrega pruebas, así que el número cambiará.
 
 Las pruebas unitarias aisladas que ya trae `main` están en `test_rutas.py`, `test_eventos.py` y `test_reservas.py`
 (clases `...ServiceUnitTests`, con repositorio falso y fecha inyectada). `test_unitarias.py` cubre lugares, tradiciones y textos.
@@ -770,9 +770,9 @@ Un módulo termina cuando su API y su pantalla funcionan juntas, las reglas se c
 | Login y renovación JWT | Hecho |
 | Lugares y tradiciones | Hecho, con pantallas y validaciones |
 | Rutas, eventos y reservas | Hecho en `main`, con API, pantalla y pruebas (Alejandro Rivera) |
-| Reseñas | Pendiente |
-| Pruebas Django | 138 aprobadas y 1 omitida (`main` más `test_unitarias.py`) |
-| Pruebas JavaScript | 20 aprobadas |
+| Reseñas | Hecho (API, pantalla, 28 pruebas); falta fusionarlo a `main` |
+| Pruebas Django | 166 aprobadas y 1 omitida (`main`, `test_unitarias.py` y reseñas) |
+| Pruebas JavaScript | 24 aprobadas |
 | PostgreSQL | Configuración prevista; falta probarlo, y con él la prueba de concurrencia de reservas |
 | Selenium o Cypress | Pendiente |
 | Postman con validaciones automáticas y Newman | Pendiente ampliar |

@@ -47,6 +47,14 @@
     {
       "key": "ensayo",
       "value": "Ensayo1"
+    },
+    {
+      "key": "reserva_pasada_id",
+      "value": ""
+    },
+    {
+      "key": "resena_id",
+      "value": ""
     }
   ],
   "item": [
@@ -794,6 +802,112 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"refresh\": \"{{refresh}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "35 Crear resena - espera 201",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/resenas/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reserva\": {{reserva_pasada_id}},\n  \"calificacion\": 5,\n  \"comentario\": \"Una noche inolvidable, muy bien organizada.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "36 Listar resenas - espera 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/resenas/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "37 Calificacion invalida - espera 400",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/resenas/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reserva\": {{reserva_pasada_id}},\n  \"calificacion\": 9,\n  \"comentario\": \"Una noche inolvidable, muy bien organizada.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "38 Resena repetida - espera 400",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/resenas/"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reserva\": {{reserva_pasada_id}},\n  \"calificacion\": 5,\n  \"comentario\": \"Una noche inolvidable, muy bien organizada.\"\n}",
           "options": {
             "raw": {
               "language": "json"

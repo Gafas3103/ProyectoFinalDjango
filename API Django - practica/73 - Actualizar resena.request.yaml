@@ -1,0 +1,13 @@
+$kind: http-request
+url: '{{base_url}}/api/resenas/{{resena_id}}/'
+method: PATCH
+order: 73000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"calificacion\": 4,\n  \"comentario\": \"Muy buena, aunque la entrada fue lenta.\"\n}"
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Resena actualizada\", () => pm.response.to.have.status(200));"
+  language: text/javascript

@@ -37,7 +37,7 @@ Las pruebas no necesitan que el servidor esté encendido.
 > Framework, autenticación con JWT, reglas de negocio y pruebas automáticas."
 
 Menciona el alcance final: seis módulos (lugares, tradiciones, rutas, eventos, reservas y reseñas).
-Hoy hay **cinco módulos terminados** más el login (falta reseñas). Si no te da el tiempo, muestra a fondo lugares y tradiciones y recorre rápido rutas, eventos y reservas en `/rutas/`, `/eventos/` y `/reservas/` (carga los datos con `cargar_rutas_demo` y `cargar_eventos_demo`).
+Hoy hay **seis módulos terminados** más el login. Si no te da el tiempo, muestra a fondo lugares y tradiciones y recorre rápido rutas, eventos, reservas y reseñas en `/rutas/`, `/eventos/`, `/reservas/` y `/resenas/` (carga los datos con `cargar_rutas_demo` y `cargar_eventos_demo`; para reseñas, `python manage.py cargar_resenas_demo TU_USUARIO` crea un evento ya realizado con una reserva a tu nombre).
 
 ---
 
@@ -85,9 +85,9 @@ python manage.py test
 
 Di:
 
-> "Tenemos 138 pruebas de Django aprobadas y una omitida, la de concurrencia de reservas, que solo
+> "Tenemos 166 pruebas de Django aprobadas y una omitida, la de concurrencia de reservas, que solo
 > corre en PostgreSQL. Incluyen pruebas de API, unitarias del servicio con repositorio falso y unitarias
-> con mocks. Además hay 20 pruebas de JavaScript con Node."
+> con mocks. Además hay 24 pruebas de JavaScript con Node."
 
 Si hay tiempo, corre solo las unitarias:
 
@@ -101,7 +101,7 @@ Di que además hay una colección de Postman/Thunder con las peticiones de la AP
 
 ## 5. Lo que falta (40 segundos, dilo con honestidad)
 
-> "Ya están lugares, tradiciones, rutas, eventos y reservas. Falta el módulo de reseñas. Falta probar
+> "Ya están los seis módulos: lugares, tradiciones, rutas, eventos, reservas y reseñas. Falta probar
 > con PostgreSQL, que es obligatorio y con el que se ejecutaría la prueba de concurrencia de reservas, y las pruebas funcionales con Selenium o Cypress, las de rendimiento y el análisis
 > con SonarQube. También falta el documento del proyecto."
 
@@ -112,9 +112,8 @@ Plan de siguientes pasos (propuesto, ajústalo con el equipo):
 | 1 | Conexión y pruebas con PostgreSQL |
 | 2 | Ejecutar la prueba de concurrencia de reservas en PostgreSQL |
 | 3 | Casos de prueba, defectos y cobertura como evidencia |
-| 4 | Reseñas |
-| 5 | Selenium o Cypress, rendimiento y SonarQube |
-| 6 | Documento PDF en APA 7 |
+| 4 | Selenium o Cypress, rendimiento y SonarQube |
+| 5 | Documento PDF en APA 7 |
 
 ---
 

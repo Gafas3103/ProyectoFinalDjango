@@ -1,0 +1,13 @@
+$kind: http-request
+url: '{{base_url}}/api/resenas/'
+method: POST
+order: 71000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\n  \"reserva\": {{reserva_pasada_id}},\n  \"calificacion\": 5,\n  \"comentario\": \"Una noche inolvidable, muy bien organizada.\"\n}"
+scripts:
+- type: afterResponse
+  code: "pm.test(\"Resena creada\", () => pm.response.to.have.status(201));\nif (pm.response.code === 201) pm.collectionVariables.set(\"resena_id\", pm.response.json().id);"
+  language: text/javascript
