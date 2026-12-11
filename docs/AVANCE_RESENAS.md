@@ -45,4 +45,4 @@ En Thunder o Postman, el id de esa reserva (`GET /api/reservas/`) va en la varia
 
 `turismo/test_resenas.py`: 10 unitarias del servicio con repositorio falso y 18 de la API
 (JWT, datos inválidos, permisos, filtros, baja lógica). Con ellas la suite pasa de 138 a 166.
-Sigue pendiente una prueba de concurrencia de reseñas en PostgreSQL.
+No hay una prueba de concurrencia especifica para reseñas; la prueba concurrente exigida para reservas ya se ejecuto en PostgreSQL.

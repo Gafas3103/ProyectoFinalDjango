@@ -99,21 +99,17 @@ Di que además hay una colección de Postman/Thunder con las peticiones de la AP
 
 ---
 
-## 5. Lo que falta (40 segundos, dilo con honestidad)
+## 5. Pendientes (actualizado el 11 de diciembre de 2026)
 
-> "Ya están los seis módulos: lugares, tradiciones, rutas, eventos, reservas y reseñas. Falta probar
-> con PostgreSQL, que es obligatorio y con el que se ejecutaría la prueba de concurrencia de reservas, y las pruebas funcionales con Selenium o Cypress, las de rendimiento y el análisis
-> con SonarQube. También falta el documento del proyecto."
+> "Ya se verificaron PostgreSQL y la concurrencia de reservas. También hay pruebas de Cypress, Newman y una primera medición de carga con k6. Las 166 pruebas pasan en PostgreSQL; Coverage.py mide 97.19% de líneas y SonarQube quedó en Quality Gate OK. El PDF APA sigue a cargo del equipo."
 
 Plan de siguientes pasos (propuesto, ajústalo con el equipo):
 
 | Prioridad | Tarea |
 | --- | --- |
-| 1 | Conexión y pruebas con PostgreSQL |
-| 2 | Ejecutar la prueba de concurrencia de reservas en PostgreSQL |
-| 3 | Casos de prueba, defectos y cobertura como evidencia |
-| 4 | Selenium o Cypress, rendimiento y SonarQube |
-| 5 | Documento PDF en APA 7 |
+| 1 | Revisar con el equipo los avisos de npm en Newman y repetir pruebas tras cualquier actualización |
+| 2 | Actualizar evidencias de cada integrante y revisar la rama antes de integrar |
+| 3 | El equipo prepara su documento PDF APA 7 |
 
 ---
 

@@ -91,9 +91,16 @@ Cypress y Newman necesitan la aplicación encendida con la base `e2e` y el usuar
 Antes de la carga se puede comprobar la conexion con
 `.\scripts\rendimiento.ps1 -Perfil humo`. Plan y resultados en
 [docs/PRUEBAS_RENDIMIENTO.md](docs/PRUEBAS_RENDIMIENTO.md).
-Pendiente: análisis con SonarQube.
+Cobertura Python: `.\scripts\cobertura.ps1 -Base postgres`.
+Resultados actuales de cobertura y SonarQube en
+[docs/SONAR_COBERTURA.md](docs/SONAR_COBERTURA.md). El servidor local se abre en
+`http://127.0.0.1:9000` mientras esté iniciado.
 
 ## Documentación
+
+- [Guia desde cero: CRUD, archivos, pruebas y presentacion](docs/GUIA_DESDE_CERO.md).
+- [Contexto para que el equipo termine el proyecto](docs/CONTEXTO_PARA_TERMINAR.md).
+- [Cobertura y estado de SonarQube](docs/SONAR_COBERTURA.md).
 
 Configuracion y prueba local de PostgreSQL:
 [docs/PRUEBA_POSTGRESQL.md](docs/PRUEBA_POSTGRESQL.md).

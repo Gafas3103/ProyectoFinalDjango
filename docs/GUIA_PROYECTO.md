@@ -736,8 +736,7 @@ with self.repository.transaccion():
 - `cancelar` es idempotente: repetirlo no cambia nada, así los cupos no se liberan dos veces.
 - El usuario sale siempre de `request.user`; si el cliente envía otro, se ignora. Cada persona ve solo sus reservas y el administrador (`is_staff`) ve todas.
 
-Pendiente declarado por el equipo: la prueba de concurrencia `ReservasSimultaneasTests` (12 hilos, 5 cupos) se omite en SQLite y **no se ha
-ejecutado**. Hay que correrla con PostgreSQL configurado. Tampoco se midieron rendimiento, cobertura ni SonarQube.
+Actualizacion al 11 de diciembre de 2026: `ReservasSimultaneasTests` se ejecuto en PostgreSQL y aprobo. La suite posterior registro 166 pruebas aprobadas, sin omisiones. k6 ya tiene una medicion documentada en `docs/PRUEBAS_RENDIMIENTO.md`. La cobertura Python es 97.19% de lineas y 96.43% de ramas. SonarQube se ejecuto en local; Quality Gate OK y cero bugs, vulnerabilidades o code smells activos. Los detalles estan en `docs/SONAR_COBERTURA.md`.
 
 ### 8.17 `customers/`
 
@@ -769,22 +768,22 @@ Un módulo termina cuando su API y su pantalla funcionan juntas, las reglas se c
 | --- | --- |
 | Login y renovación JWT | Hecho |
 | Lugares y tradiciones | Hecho, con pantallas y validaciones |
-| Rutas, eventos y reservas | Hecho en `main`, con API, pantalla y pruebas (Alejandro Rivera) |
-| Reseñas | Hecho (API, pantalla, 28 pruebas); falta fusionarlo a `main` |
-| Pruebas Django | 166 aprobadas y 1 omitida (`main`, `test_unitarias.py` y reseñas) |
+| Rutas, eventos y reservas | Hecho, integrado en `cristian-serrano` y en `main` hasta el ultimo merge del equipo |
+| Reseñas | Hecho (API, pantalla y pruebas); integrado en `main` |
+| Pruebas Django | 166 aprobadas en PostgreSQL, sin omisiones (ultima ejecucion documentada) |
 | Pruebas JavaScript | 24 aprobadas |
-| PostgreSQL | Configuración prevista; falta probarlo, y con él la prueba de concurrencia de reservas |
-| Selenium o Cypress | Pendiente |
-| Postman con validaciones automáticas y Newman | Pendiente ampliar |
-| Rendimiento (k6, JMeter o Gatling) | Pendiente |
-| SonarQube | Pendiente |
+| PostgreSQL | Probado en este equipo; la prueba de concurrencia de reservas aprobo |
+| Cypress | Hecho: 6 pruebas aprobadas (ultima ejecucion documentada) |
+| Postman/Newman | Hecho: 40 peticiones y 133 validaciones sin fallos (ultima ejecucion documentada) |
+| Rendimiento con k6 | Hecho: primera medicion; alcance limitado documentado en `docs/PRUEBAS_RENDIMIENTO.md` |
+| SonarQube | Ejecutado localmente; Quality Gate OK, cobertura Python importada y hallazgos corregidos |
 | Documento PDF en APA 7 | Pendiente |
 
 Limitaciones conocidas, para documentarlas con honestidad:
 
 - La comprobación de duplicados recorre los registros en Python. No está medido su rendimiento con muchos datos.
 - No hay protección contra dos creaciones simultáneas del mismo registro; haría falta una restricción en PostgreSQL.
-- No hay roles ni permisos por propietario: cualquier usuario autenticado puede usar los CRUD.
+- Hay controles de autoria para reservas y resenas; el catalogo cultural no tiene roles de editor separados.
 - La configuración actual es de desarrollo local.
 
 Regla para las pruebas: no inventar tiempos, porcentajes de cobertura, resultados de SonarQube ni capturas de herramientas que no se hayan ejecutado.

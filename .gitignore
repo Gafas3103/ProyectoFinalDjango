@@ -2,6 +2,9 @@
 .revision/
 __pycache__/
 *.pyc
+.coverage
+htmlcov/
+.scannerwork/
 db.sqlite3
 .env
 .postman/

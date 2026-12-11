@@ -27,9 +27,10 @@ class CustomerSearchApi(APIView):
     # buscar
     def get(self, request):
         params = request.query_params
-        if list(params) not in [['email'], ['document']]:
+        fields = list(params)
+        if fields not in [['email'], ['document']]:
             return Response({'detail': 'Envia solo email o document'}, status=status.HTTP_400_BAD_REQUEST)
-        field = list(params)[0]
+        field = fields[0]
         value = params.get(field, '').strip()
         if not value or len(params.getlist(field)) != 1:
             return Response({'detail': 'Envia un solo valor y no lo dejes vacio'}, status=status.HTTP_400_BAD_REQUEST)
