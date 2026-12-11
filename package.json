@@ -1,0 +1,30 @@
+{
+  "name": "proyectofinaldjango",
+  "version": "1.0.0",
+  "description": "Rutas con Historia: turismo cultural con Django REST y pruebas automatizadas.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/sesion.test.cjs",
+    "test:e2e": "cypress run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gafas3103/ProyectoFinalDjango.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Gafas3103/ProyectoFinalDjango/issues"
+  },
+  "homepage": "https://github.com/Gafas3103/ProyectoFinalDjango#readme",
+  "devDependencies": {
+    "cypress": "^16.5.1",
+    "newman": "^6.2.3"
+  }
+}

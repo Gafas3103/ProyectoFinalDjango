@@ -70,6 +70,44 @@ respuesta ni todas las combinaciones de edicion y cancelacion simultaneas.
 No sustituye las pruebas de rendimiento pendientes.
 El log completo de esta ejecucion esta en `.revision/postgres-tests.log`.
 
+## Integracion de las pruebas del equipo
+
+La aplicacion normal usa `turismo_cultural` en el puerto web 8001.
+Para Cypress y Newman se preparo `db_turismo_e2e`, en el mismo PostgreSQL del
+puerto 5433, con un servidor web separado en 8002. No se cambiaron los datos
+de la aplicacion normal para estas pruebas.
+
+```powershell
+.\scripts\iniciar.ps1 -Base postgres
+```
+
+En otra terminal, para el servidor de pruebas:
+
+```powershell
+.\scripts\iniciar.ps1 -Base e2e -Puerto 8002
+```
+
+En una tercera terminal, en este equipo, cargar las credenciales locales de
+pruebas sin imprimirlas y ejecutar las herramientas:
+
+```powershell
+. .\scripts\entorno.ps1 -Base e2e
+$datos = Get-Content .revision\credenciales_e2e.json -Raw | ConvertFrom-Json
+$env:CYPRESS_USUARIO = $datos.usuario
+$env:CYPRESS_CLAVE = $datos.clave
+npx cypress run --config baseUrl=http://127.0.0.1:8002
+.\scripts\newman.ps1 -Url http://127.0.0.1:8002
+```
+
+Ese archivo de credenciales solo existe en este computador y esta ignorado
+por Git. En otro computador hay que crear su usuario e2e y definir las dos
+variables en la terminal. Node y npm se instalaron localmente en
+`%LOCALAPPDATA%\TurismoNode`; los scripts los localizan si no estan en PATH.
+
+La integracion paso 166 pruebas de Django (ninguna omitida), 24 de JavaScript,
+6 de Cypress y 133 validaciones en las 40 peticiones de Newman. Sus logs estan
+en `.revision/integracion-*.log`. No se hizo una medicion de rendimiento.
+
 ## En el equipo de un companero
 
 Instalar PostgreSQL desde la pagina oficial y crear un usuario y una base propios.

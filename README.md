@@ -1,78 +1,97 @@
-# Proyecto Final Django - API de clientes
+# Rutas con Historia
 
-API REST hecha con Django y Django REST Framework. Maneja **tipos de documento** y **clientes**, con autenticación JWT.
+Aplicación web de turismo cultural. API REST con Django REST Framework, autenticación JWT, PostgreSQL y pantallas en HTML, JavaScript y Bootstrap.
 
-## Requisitos
+Equipo: Cristian Serrano, Alejandro Rivera y Palencia Florez.
 
-- Python 3.13
-- Dependencias de `requirements.txt`
+## Módulos
 
-## Instalación
+Todos tienen borrado lógico (el registro se conserva con `activo = False`).
+
+| Módulo | API | Pantalla |
+| --- | --- | --- |
+| Lugares culturales | `/api/lugares/` | `/` |
+| Tradiciones locales | `/api/tradiciones/` | `/tradiciones/` |
+| Rutas culturales | `/api/rutas/` | `/rutas/` |
+| Eventos culturales | `/api/eventos/` | `/eventos/` |
+| Reservas (control de cupos) | `/api/reservas/` | `/reservas/` |
+| Reseñas | `/api/resenas/` | `/resenas/` |
+
+Inicio de sesión: `POST /api/token/` (devuelve `access` y `refresh`) y `POST /api/token/refresh/`.
+Las demás rutas piden el encabezado `Authorization: Bearer <access>`.
+La carpeta `customers/` es una práctica anterior (clientes y tipos de documento) y no pertenece al turismo.
+
+El código sigue las capas `api → serializer → service → repository → models` dentro de `turismo/`.
+
+## Instalación (Windows, PowerShell)
 
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py createsuperuser
+npm install
 ```
 
 ## Ejecutar
 
 ```powershell
-python manage.py runserver 8001
+.\scripts\iniciar.ps1
 ```
 
-Panel de administración: http://localhost:8001/admin/
+Activa `.venv`, lee tu conexion de `.env`, aplica las migraciones y enciende
+el servidor en `http://127.0.0.1:8001/`. Solo pide la clave si no esta configurada.
+En el equipo de Cristian usa `turismo_cultural`, usuario `turismo_app` y puerto
+`5433`; inicia su PostgreSQL local si hace falta.
 
-## Autenticación
+Opciones: `-Base e2e` usa `db_turismo_e2e` (o `DB_E2E_NAME`) y
+`-Base sqlite` fuerza SQLite aunque exista un `.env` con PostgreSQL.
+Para las pruebas de navegador y Newman, usa otra terminal y otro puerto:
 
-Todas las rutas (excepto el token) piden el header `Authorization: Bearer <access>`.
+```powershell
+.\scripts\iniciar.ps1 -Base e2e -Puerto 8002
+```
 
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| POST | `/api/token/` | Obtiene `access` y `refresh` con `username` y `password` |
-| POST | `/api/token/refresh/` | Renueva el `access` con el `refresh` |
+Primera vez: crear las bases en PostgreSQL y un usuario, y cargar datos de ejemplo.
 
-## Tipos de documento
+```powershell
+python manage.py createsuperuser
+python manage.py cargar_lugares_demo
+python manage.py cargar_tradiciones_demo
+python manage.py cargar_rutas_demo
+python manage.py cargar_eventos_demo
+python manage.py cargar_resenas_demo TU_USUARIO
+```
 
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| GET | `/typedocuments/` | Lista los tipos |
-| POST | `/typedocuments/` | Crea un tipo (`type_name`) |
-| GET | `/typedocuments/<id>/` | Consulta un tipo |
-| PUT / PATCH | `/typedocuments/<id>/` | Actualiza un tipo |
-| DELETE | `/typedocuments/<id>/` | Elimina el tipo (no se puede si tiene clientes) |
+Cada base necesita el esquema `api_rest` (`CREATE SCHEMA IF NOT EXISTS api_rest;`). Las bases y los usuarios no se suben a Git.
 
-## Clientes
+## Variables de entorno
 
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| GET | `/customers/` | Lista los clientes |
-| POST | `/customers/` | Crea un cliente |
-| GET | `/customers/<id>/` | Consulta un cliente |
-| PUT / PATCH | `/customers/<id>/` | Actualiza un cliente activo |
-| DELETE | `/customers/<id>/` | Desactiva el cliente (no lo borra) |
-| GET | `/customers/search/?email=...` | Busca por correo |
-| GET | `/customers/search/?document=...` | Busca por documento |
+- `DB_ENGINE=postgresql`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`: sin ellas se usa SQLite.
+- `DB_E2E_NAME`: base separada para Cypress y Newman, por defecto `db_turismo_e2e`.
+- `DJANGO_SECRET_KEY` y `DJANGO_DEBUG` (`1` por defecto).
+- `CYPRESS_USUARIO` y `CYPRESS_CLAVE`: usuario de pruebas para Cypress y Newman.
+
+No se escriben contraseñas en el repositorio.
+
+Se lee automaticamente `.env` en esta carpeta. Las variables definidas en la
+terminal tienen prioridad. Usa `.env.example` como plantilla; la clave real solo
+va en `.env`, que no se sube a GitHub. No se cambian el usuario ni el puerto
+configurados al elegir la base de pruebas.
 
 ## Pruebas
 
-```powershell
-python manage.py test customers
-```
+| Tipo | Comando |
+| --- | --- |
+| Django (unitarias aisladas y de API) y JavaScript | `.\scripts\pruebas.ps1` |
+| Funcionales con Cypress, servidor e2e en 8002 | `npx cypress run --config baseUrl=http://127.0.0.1:8002` |
+| API con Newman, servidor e2e en 8002 | `.\scripts\newman.ps1 -Url http://127.0.0.1:8002` |
 
-## Variables de entorno (opcionales)
+Cypress y Newman necesitan la aplicación encendida con la base `e2e` y el usuario de pruebas.
+Pendientes: rendimiento (k6) y análisis con SonarQube.
 
-Se lee automaticamente el archivo `.env` de esta carpeta. Las variables definidas
-en la terminal tienen prioridad. Usa `.env.example` como plantilla y coloca tu clave
-solo en `.env`, que no se sube a GitHub.
+## Documentación
 
-La configuracion y la prueba local de PostgreSQL estan en
+Configuracion y prueba local de PostgreSQL:
 [docs/PRUEBA_POSTGRESQL.md](docs/PRUEBA_POSTGRESQL.md).
 
-- `DJANGO_SECRET_KEY`: clave secreta. Tiene un valor local por defecto.
-- `DJANGO_DEBUG`: `1` (por defecto) o `0`.
-- `DB_ENGINE=postgresql` junto con `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`. Si no se define, usa SQLite (`db.sqlite3`).
-
-## Colección de Postman
-
-La carpeta `postman/` explica cómo configurar las variables `username` y `password` de la colección local. Las credenciales no se suben al repositorio.
+`docs/GUIA_PROYECTO.md` (paso a paso y explicación del código), `docs/GUION_DEMO.md`, `docs/AVANCE_*.md` (reglas de cada módulo) y `docs/REVISION_BUGS.md` (problemas encontrados y cómo se resolvieron).

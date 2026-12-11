@@ -9,3 +9,6 @@ postman/globals/
 API Django - practica/.resources/definition.yaml
 *.zip
 thunder/*.local.json
+node_modules/
+cypress/screenshots/
+cypress/videos/
