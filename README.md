@@ -62,6 +62,13 @@ python manage.py test customers
 
 ## Variables de entorno (opcionales)
 
+Se lee automaticamente el archivo `.env` de esta carpeta. Las variables definidas
+en la terminal tienen prioridad. Usa `.env.example` como plantilla y coloca tu clave
+solo en `.env`, que no se sube a GitHub.
+
+La configuracion y la prueba local de PostgreSQL estan en
+[docs/PRUEBA_POSTGRESQL.md](docs/PRUEBA_POSTGRESQL.md).
+
 - `DJANGO_SECRET_KEY`: clave secreta. Tiene un valor local por defecto.
 - `DJANGO_DEBUG`: `1` (por defecto) o `0`.
 - `DB_ENGINE=postgresql` junto con `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`. Si no se define, usa SQLite (`db.sqlite3`).
