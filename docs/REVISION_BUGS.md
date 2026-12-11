@@ -70,3 +70,19 @@ Resultados de la integracion en este equipo, con PostgreSQL 17.12:
 Logs locales: `.revision/integracion-backend.log`, `.revision/integracion-cypress.log`
 y `.revision/integracion-newman.log`. Las claves y los datos de prueba quedan
 fuera de Git. No se ejecutaron k6 ni SonarQube en esta integracion.
+
+## Pruebas de rendimiento con k6 (10 de diciembre de 2026)
+
+Se agrego `k6/carga.js` y el ejecutor `scripts/rendimiento.ps1`. El detalle
+del plan, entorno, limitaciones y analisis esta en `docs/PRUEBAS_RENDIMIENTO.md`.
+
+| Problema encontrado | Correccion | Comprobacion |
+| --- | --- | --- |
+| k6 no estaba disponible en el equipo | Instalacion local del binario oficial con SHA256 verificado; el script lo localiza o usa PATH | Perfiles humo y carga ejecutados |
+| El resumen completo de k6 incluia el JWT en setup_data | Exportar solo metricas, estado y comprobaciones | Ambos JSON revisados sin claves ni tokens |
+
+Carga de consultas: 1843 peticiones, 0 % de errores HTTP, 3686 comprobaciones
+aprobadas y p95 global de 158.16 ms. Se aprobaron los ocho limites definidos.
+La base e2e tiene pocos datos y ninguna resena activa; los resultados se
+limitan a ese conjunto. No se realizaron cambios de rendimiento al backend.
+SonarQube sigue pendiente.

@@ -85,9 +85,13 @@ configurados al elegir la base de pruebas.
 | Django (unitarias aisladas y de API) y JavaScript | `.\scripts\pruebas.ps1` |
 | Funcionales con Cypress, servidor e2e en 8002 | `npx cypress run --config baseUrl=http://127.0.0.1:8002` |
 | API con Newman, servidor e2e en 8002 | `.\scripts\newman.ps1 -Url http://127.0.0.1:8002` |
+| Rendimiento con k6, servidor e2e en 8002 | `.\scripts\rendimiento.ps1 -Perfil carga` |
 
 Cypress y Newman necesitan la aplicación encendida con la base `e2e` y el usuario de pruebas.
-Pendientes: rendimiento (k6) y análisis con SonarQube.
+Antes de la carga se puede comprobar la conexion con
+`.\scripts\rendimiento.ps1 -Perfil humo`. Plan y resultados en
+[docs/PRUEBAS_RENDIMIENTO.md](docs/PRUEBAS_RENDIMIENTO.md).
+Pendiente: análisis con SonarQube.
 
 ## Documentación
 
