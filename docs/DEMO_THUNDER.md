@@ -275,10 +275,9 @@ el serializer de salida convierte los modelos a JSON.
   de 2000, tipos de tradicion permitidos, duplicados y municipio del lugar.
 - Donde se validan: algunas en el serializer/modelo; las reglas del negocio en el servicio.
 - Se borra la informacion: no, se cambia activo a false y se oculta del listado normal.
-- Que base usa este avance: SQLite local; PostgreSQL es un requisito pendiente.
-- Esta terminado: no, hay 2 de 6 CRUD de turismo. Faltan rutas, eventos, reservas y resenas,
-  PostgreSQL, pruebas funcionales automatizadas, rendimiento y SonarQube.
-- Que pruebas hay: 43 pruebas del backend y 8 pruebas unitarias de JavaScript. Las del
+- Que base usa este avance: PostgreSQL local si se inicia con `scripts/iniciar.ps1`; SQLite sigue disponible como alternativa.
+- Hay seis CRUD de turismo: lugares, tradiciones, rutas, eventos, reservas y resenas. Cypress, Newman, k6, PostgreSQL y SonarQube tienen resultados documentados. El PDF APA del equipo sigue pendiente.
+- Que pruebas hay: la ultima suite documentada tiene 166 pruebas Django aprobadas y 24 pruebas JavaScript. Las del
   backend mezclan pruebas de API y reglas del servicio; no son todas unitarias aisladas.
 - Se puede borrar desde el administrador: la opcion de eliminar esta bloqueada para
   lugares y tradiciones. Las desactivaciones se demuestran desde la API o la pantalla.

@@ -38,8 +38,18 @@ npm install
 .\scripts\iniciar.ps1
 ```
 
-Activa `.venv`, pide la clave de PostgreSQL (oculta), aplica las migraciones y enciende el servidor en `http://127.0.0.1:8001/`.
-Opciones: `-Base e2e` usa la base `db_turismo_e2e` (para Cypress) y `-Base sqlite` usa `db.sqlite3` sin contraseña.
+Activa `.venv`, lee tu conexion de `.env`, aplica las migraciones y enciende
+el servidor en `http://127.0.0.1:8001/`. Solo pide la clave si no esta configurada.
+En el equipo de Cristian usa `turismo_cultural`, usuario `turismo_app` y puerto
+`5433`; inicia su PostgreSQL local si hace falta.
+
+Opciones: `-Base e2e` usa `db_turismo_e2e` (o `DB_E2E_NAME`) y
+`-Base sqlite` fuerza SQLite aunque exista un `.env` con PostgreSQL.
+Para las pruebas de navegador y Newman, usa otra terminal y otro puerto:
+
+```powershell
+.\scripts\iniciar.ps1 -Base e2e -Puerto 8002
+```
 
 Primera vez: crear las bases en PostgreSQL y un usuario, y cargar datos de ejemplo.
 
@@ -57,22 +67,42 @@ Cada base necesita el esquema `api_rest` (`CREATE SCHEMA IF NOT EXISTS api_rest;
 ## Variables de entorno
 
 - `DB_ENGINE=postgresql`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`: sin ellas se usa SQLite.
+- `DB_E2E_NAME`: base separada para Cypress y Newman, por defecto `db_turismo_e2e`.
 - `DJANGO_SECRET_KEY` y `DJANGO_DEBUG` (`1` por defecto).
 - `CYPRESS_USUARIO` y `CYPRESS_CLAVE`: usuario de pruebas para Cypress y Newman.
 
 No se escriben contraseñas en el repositorio.
+
+Se lee automaticamente `.env` en esta carpeta. Las variables definidas en la
+terminal tienen prioridad. Usa `.env.example` como plantilla; la clave real solo
+va en `.env`, que no se sube a GitHub. No se cambian el usuario ni el puerto
+configurados al elegir la base de pruebas.
 
 ## Pruebas
 
 | Tipo | Comando |
 | --- | --- |
 | Django (unitarias aisladas y de API) y JavaScript | `.\scripts\pruebas.ps1` |
-| Funcionales con Cypress | `npx cypress run` |
-| API con Newman (colección con validaciones) | `.\scripts\newman.ps1` |
+| Funcionales con Cypress, servidor e2e en 8002 | `npx cypress run --config baseUrl=http://127.0.0.1:8002` |
+| API con Newman, servidor e2e en 8002 | `.\scripts\newman.ps1 -Url http://127.0.0.1:8002` |
+| Rendimiento con k6, servidor e2e en 8002 | `.\scripts\rendimiento.ps1 -Perfil carga` |
 
 Cypress y Newman necesitan la aplicación encendida con la base `e2e` y el usuario de pruebas.
-Pendientes: rendimiento (k6) y análisis con SonarQube.
+Antes de la carga se puede comprobar la conexion con
+`.\scripts\rendimiento.ps1 -Perfil humo`. Plan y resultados en
+[docs/PRUEBAS_RENDIMIENTO.md](docs/PRUEBAS_RENDIMIENTO.md).
+Cobertura Python: `.\scripts\cobertura.ps1 -Base postgres`.
+Resultados actuales de cobertura y SonarQube en
+[docs/SONAR_COBERTURA.md](docs/SONAR_COBERTURA.md). El servidor local se abre en
+`http://127.0.0.1:9000` mientras esté iniciado.
 
 ## Documentación
+
+- [Guia desde cero: CRUD, archivos, pruebas y presentacion](docs/GUIA_DESDE_CERO.md).
+- [Contexto para que el equipo termine el proyecto](docs/CONTEXTO_PARA_TERMINAR.md).
+- [Cobertura y estado de SonarQube](docs/SONAR_COBERTURA.md).
+
+Configuracion y prueba local de PostgreSQL:
+[docs/PRUEBA_POSTGRESQL.md](docs/PRUEBA_POSTGRESQL.md).
 
 `docs/GUIA_PROYECTO.md` (paso a paso y explicación del código), `docs/GUION_DEMO.md`, `docs/AVANCE_*.md` (reglas de cada módulo) y `docs/REVISION_BUGS.md` (problemas encontrados y cómo se resolvieron).

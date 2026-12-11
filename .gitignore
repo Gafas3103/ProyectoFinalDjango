@@ -2,6 +2,9 @@
 .revision/
 __pycache__/
 *.pyc
+.coverage
+htmlcov/
+.scannerwork/
 db.sqlite3
 .env
 .postman/
@@ -10,3 +13,5 @@ API Django - practica/.resources/definition.yaml
 *.zip
 thunder/*.local.json
 node_modules/
+cypress/screenshots/
+cypress/videos/

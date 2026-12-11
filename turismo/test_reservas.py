@@ -1,4 +1,5 @@
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone as zona
 from decimal import Decimal
@@ -272,21 +273,22 @@ class ReservasSimultaneasTests(TransactionTestCase):
         evento = EventoCultural.objects.create(
             nombre='Evento con pocos cupos', descripcion='Evento de ejemplo para la prueba de reservas simultaneas.', lugar=lugar,
             fecha_hora=timezone.now() + timedelta(days=2), cupos_totales=5, precio=Decimal('0'))
-        resultados = []
+        salida = threading.Barrier(len(usuarios))
 
         def reservar(usuario):
             try:
                 cliente = APIClient()
                 cliente.force_authenticate(usuario)
-                resultados.append(cliente.post('/api/reservas/', {'evento': evento.pk, 'cantidad': 1}, format='json').status_code)
+                # todos esperan aqui antes de pedir el mismo cupo
+                salida.wait(timeout=15)
+                return cliente.post('/api/reservas/', {'evento': evento.pk, 'cantidad': 1}, format='json').status_code
             finally:
                 connection.close()
 
-        hilos = [threading.Thread(target=reservar, args=(usuario,)) for usuario in usuarios]
-        for hilo in hilos:
-            hilo.start()
-        for hilo in hilos:
-            hilo.join()
+        # map tambien comunica los errores de cada hilo a la prueba
+        with ThreadPoolExecutor(max_workers=len(usuarios)) as hilos:
+            resultados = list(hilos.map(reservar, usuarios, timeout=45))
+        self.assertEqual(len(resultados), 12)
         self.assertEqual(resultados.count(201), 5)
         self.assertEqual(resultados.count(400), 7)
         self.assertEqual(Reserva.objects.filter(evento=evento, activo=True).count(), 5)

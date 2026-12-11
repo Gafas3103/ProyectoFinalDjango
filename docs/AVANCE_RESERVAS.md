@@ -57,4 +57,4 @@ estimado; lista de reservas con cambiar cupos y cancelar. Los eventos de ejemplo
 turismo/test_reservas.py: 12 pruebas unitarias del servicio (repositorio falso y fecha inyectada),
 14 de API y 1 de concurrencia (omitida en SQLite). reservas.js entra en las pruebas de JavaScript.
 Peticiones: "API Django - practica" 60 a 66 y la coleccion de Thunder.
-No se midieron rendimiento, cobertura ni SonarQube para este modulo.
+Cobertura Python: 97.19% de lineas y 96.43% de ramas. SonarQube quedo en Quality Gate OK; detalle en `docs/SONAR_COBERTURA.md`.

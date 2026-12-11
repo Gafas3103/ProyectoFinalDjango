@@ -1,0 +1,15 @@
+[run]
+branch = True
+include =
+    turismo/*
+    customers/*
+omit =
+    */migrations/*
+    */management/commands/*
+    */tests.py
+    */test_*.py
+    */__init__.py
+
+[report]
+show_missing = True
+skip_covered = False

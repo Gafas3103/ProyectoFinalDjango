@@ -1,0 +1,417 @@
+{
+  "fecha": "2026-12-11T02:37:31.224Z",
+  "perfil": "humo",
+  "url": "http://127.0.0.1:8002",
+  "resumen": {
+    "metrics": {
+      "vus_max": {
+        "type": "gauge",
+        "contains": "default",
+        "values": {
+          "value": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "http_req_duration{name:reservas}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "avg": 66.1208375,
+          "min": 48.8392,
+          "med": 53.117599999999996,
+          "max": 157.6896,
+          "p(90)": 87.43122999999999,
+          "p(95)": 122.56041499999995
+        },
+        "thresholds": {
+          "p(95)<1000": {
+            "ok": true
+          }
+        }
+      },
+      "http_req_duration{name:tradiciones}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "med": 51.8257,
+          "max": 53.9802,
+          "p(90)": 53.30554,
+          "p(95)": 53.64287,
+          "avg": 51.443225,
+          "min": 47.8207
+        },
+        "thresholds": {
+          "p(95)<1000": {
+            "ok": true
+          }
+        }
+      },
+      "http_req_blocked": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "avg": 0.054481632653061225,
+          "min": 0,
+          "med": 0,
+          "max": 1.8037,
+          "p(90)": 0,
+          "p(95)": 0
+        }
+      },
+      "vus": {
+        "type": "gauge",
+        "contains": "default",
+        "values": {
+          "min": 1,
+          "max": 1,
+          "value": 1
+        }
+      },
+      "http_reqs": {
+        "type": "counter",
+        "contains": "default",
+        "values": {
+          "count": 49,
+          "rate": 4.473643724290871
+        }
+      },
+      "data_received": {
+        "type": "counter",
+        "contains": "data",
+        "values": {
+          "count": 50193,
+          "rate": 4582.563254149626
+        }
+      },
+      "http_req_duration{name:rutas}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "med": 52.81235,
+          "max": 60.7708,
+          "p(90)": 56.76029,
+          "p(95)": 58.765544999999996,
+          "avg": 53.28675,
+          "min": 49.5066
+        },
+        "thresholds": {
+          "p(95)<1000": {
+            "ok": true
+          }
+        }
+      },
+      "http_req_connecting": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "max": 1.8037,
+          "p(90)": 0,
+          "p(95)": 0,
+          "avg": 0.054481632653061225,
+          "min": 0,
+          "med": 0
+        }
+      },
+      "http_req_receiving": {
+        "contains": "time",
+        "values": {
+          "med": 0.4696,
+          "max": 1.0463,
+          "p(90)": 0.9361600000000001,
+          "p(95)": 0.99818,
+          "avg": 0.4172326530612245,
+          "min": 0
+        },
+        "type": "trend"
+      },
+      "http_req_duration{name:eventos}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "p(90)": 55.645599999999995,
+          "p(95)": 57.154799999999994,
+          "avg": 53.4460625,
+          "min": 50.3059,
+          "med": 53.181,
+          "max": 58.664
+        },
+        "thresholds": {
+          "p(95)<1000": {
+            "ok": true
+          }
+        }
+      },
+      "http_req_duration{name:resenas}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "p(90)": 55.39878,
+          "p(95)": 55.93134,
+          "avg": 51.258275,
+          "min": 47.3351,
+          "med": 50.3076,
+          "max": 56.4639
+        },
+        "thresholds": {
+          "p(95)<1000": {
+            "ok": true
+          }
+        }
+      },
+      "http_req_duration": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "min": 44.4485,
+          "med": 52.3892,
+          "max": 323.9609,
+          "p(90)": 57.589200000000005,
+          "p(95)": 61.64019999999999,
+          "avg": 59.869632653061224
+        }
+      },
+      "http_req_failed": {
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "fails": 49,
+          "rate": 0,
+          "passes": 0
+        },
+        "thresholds": {
+          "rate<0.01": {
+            "ok": true
+          }
+        }
+      },
+      "http_req_tls_handshaking": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "avg": 0,
+          "min": 0,
+          "med": 0,
+          "max": 0,
+          "p(90)": 0,
+          "p(95)": 0
+        }
+      },
+      "iterations": {
+        "values": {
+          "count": 8,
+          "rate": 0.7303908121291218
+        },
+        "type": "counter",
+        "contains": "default"
+      },
+      "checks": {
+        "values": {
+          "passes": 98,
+          "fails": 0,
+          "rate": 1
+        },
+        "thresholds": {
+          "rate==1": {
+            "ok": true
+          }
+        },
+        "type": "rate",
+        "contains": "default"
+      },
+      "http_req_duration{expected_response:true}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "p(95)": 61.64019999999999,
+          "avg": 59.869632653061224,
+          "min": 44.4485,
+          "med": 52.3892,
+          "max": 323.9609,
+          "p(90)": 57.589200000000005
+        }
+      },
+      "data_sent": {
+        "type": "counter",
+        "contains": "data",
+        "values": {
+          "count": 16405,
+          "rate": 1497.7576591222805
+        }
+      },
+      "http_req_duration{name:lugares}": {
+        "values": {
+          "p(90)": 57.44069,
+          "p(95)": 59.830245,
+          "avg": 50.6512375,
+          "min": 44.4485,
+          "med": 48.90635,
+          "max": 62.2198
+        },
+        "thresholds": {
+          "p(95)<1000": {
+            "ok": true
+          }
+        },
+        "type": "trend",
+        "contains": "time"
+      },
+      "http_req_sending": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "p(95)": 0,
+          "avg": 0.02334897959183673,
+          "min": 0,
+          "med": 0,
+          "max": 0.6481,
+          "p(90)": 0
+        }
+      },
+      "iteration_duration": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "avg": 1328.1456375,
+          "min": 1300.6976,
+          "med": 1313.2510499999999,
+          "max": 1414.6817,
+          "p(90)": 1368.07024,
+          "p(95)": 1391.37597
+        }
+      },
+      "http_req_waiting": {
+        "contains": "time",
+        "values": {
+          "med": 52.0028,
+          "max": 323.0417,
+          "p(90)": 56.955960000000005,
+          "p(95)": 61.45235999999999,
+          "avg": 59.42905102040816,
+          "min": 44.4485
+        },
+        "type": "trend"
+      }
+    },
+    "state": {
+      "isStdErrTTY": false,
+      "testRunDurationMs": 10953.0403,
+      "isStdOutTTY": false
+    },
+    "root_group": {
+      "name": "",
+      "path": "",
+      "id": "d41d8cd98f00b204e9800998ecf8427e",
+      "groups": [
+        {
+          "name": "setup",
+          "path": "::setup",
+          "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+          "groups": [],
+          "checks": [
+            {
+              "name": "login devuelve 200",
+              "path": "::setup::login devuelve 200",
+              "id": "dadc2289289f436f2eb301340f999f80",
+              "passes": 1,
+              "fails": 0
+            },
+            {
+              "passes": 1,
+              "fails": 0,
+              "name": "login entrega JWT",
+              "path": "::setup::login entrega JWT",
+              "id": "3f5d0da664138859057c50412d4f8b77"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "lugares: HTTP 200",
+          "path": "::lugares: HTTP 200",
+          "id": "cfc74eef125949a0977f5695db684c22",
+          "passes": 8,
+          "fails": 0
+        },
+        {
+          "id": "05047dc46a9dd75f64a8bc56c395f7d0",
+          "passes": 8,
+          "fails": 0,
+          "name": "lugares: lista JSON",
+          "path": "::lugares: lista JSON"
+        },
+        {
+          "name": "tradiciones: HTTP 200",
+          "path": "::tradiciones: HTTP 200",
+          "id": "bd47389902002849dab08253b5edfff4",
+          "passes": 8,
+          "fails": 0
+        },
+        {
+          "name": "tradiciones: lista JSON",
+          "path": "::tradiciones: lista JSON",
+          "id": "e4b010bcf0b9d515a3c7dc7fca02a670",
+          "passes": 8,
+          "fails": 0
+        },
+        {
+          "path": "::rutas: HTTP 200",
+          "id": "f3e86a92221687cb0a1a48f82ada3971",
+          "passes": 8,
+          "fails": 0,
+          "name": "rutas: HTTP 200"
+        },
+        {
+          "name": "rutas: lista JSON",
+          "path": "::rutas: lista JSON",
+          "id": "153f2bb4ac32965b508de491b3501a10",
+          "passes": 8,
+          "fails": 0
+        },
+        {
+          "id": "aaaf9b29759ec91c3fd9d5bd58b8f7b3",
+          "passes": 8,
+          "fails": 0,
+          "name": "eventos: HTTP 200",
+          "path": "::eventos: HTTP 200"
+        },
+        {
+          "name": "eventos: lista JSON",
+          "path": "::eventos: lista JSON",
+          "id": "28d26bb8e730a4d00a85ce220b23bd9c",
+          "passes": 8,
+          "fails": 0
+        },
+        {
+          "passes": 8,
+          "fails": 0,
+          "name": "reservas: HTTP 200",
+          "path": "::reservas: HTTP 200",
+          "id": "29a7329b80749c916260d17096ceb84c"
+        },
+        {
+          "passes": 8,
+          "fails": 0,
+          "name": "reservas: lista JSON",
+          "path": "::reservas: lista JSON",
+          "id": "33d484bc613a3e0fa57595cd484d5f23"
+        },
+        {
+          "fails": 0,
+          "name": "resenas: HTTP 200",
+          "path": "::resenas: HTTP 200",
+          "id": "f92e543aa893fc0c13fb02ef8bb164ca",
+          "passes": 8
+        },
+        {
+          "path": "::resenas: lista JSON",
+          "id": "8b00c7df11af4c1acc5c13511de64a75",
+          "passes": 8,
+          "fails": 0,
+          "name": "resenas: lista JSON"
+        }
+      ]
+    }
+  }
+}

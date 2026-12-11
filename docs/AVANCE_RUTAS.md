@@ -52,4 +52,5 @@ Ejemplos: `manage.py cargar_rutas_demo` (necesita `cargar_lugares_demo`).
 turismo/test_rutas.py: 10 pruebas unitarias del servicio con repositorio falso (sin base
 de datos) y 14 pruebas de API. tests/sesion.test.cjs tambien revisa rutas.js.
 Peticiones: carpeta "API Django - practica" (40 a 46) y thunder/Turismo.postman_collection.json.
-No se midieron rendimiento, cobertura ni SonarQube para este modulo.
+La suite completa en PostgreSQL alcanzo 97.21% de cobertura de lineas Python.
+SonarQube analiza este modulo como parte del proyecto; ver `docs/SONAR_COBERTURA.md`.

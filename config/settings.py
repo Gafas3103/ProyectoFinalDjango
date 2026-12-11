@@ -1,9 +1,11 @@
 from pathlib import Path
 from datetime import timedelta
 import os
+from dotenv import load_dotenv
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env', encoding='utf-8-sig')
 
 # configuracion local
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'clave-local-para-practica-django-2026')
@@ -50,11 +52,13 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 # base de datos
-if os.environ.get('DB_ENGINE') == 'postgresql':
+base_elegida = os.environ.get('TURISMO_BASE', '')
+if base_elegida != 'sqlite' and os.environ.get('DB_ENGINE') == 'postgresql':
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': os.environ.get('DB_NAME', 'db_customers'),
+            'NAME': (os.environ.get('DB_E2E_NAME', 'db_turismo_e2e') if base_elegida == 'e2e'
+                     else os.environ.get('DB_NAME', 'db_customers')),
             'USER': os.environ.get('DB_USER', 'postgres'),
             'PASSWORD': os.environ.get('DB_PASSWORD', ''),
             'HOST': os.environ.get('DB_HOST', 'localhost'),

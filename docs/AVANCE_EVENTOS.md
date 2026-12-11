@@ -22,7 +22,7 @@ realizado (la fecha ya paso).
 - Un evento con reservas confirmadas no se desactiva hasta cancelarlas.
 - No se edita un evento inactivo. DELETE lo desactiva; el administrador no lo borra.
 - Un lugar o una tradicion con eventos no puede cambiar de municipio.
-- Pendiente de definir: si cancelar un evento debe cancelar sus reservas automaticamente.
+- Regla implementada: un evento con reservas confirmadas no se puede desactivar. El equipo debe cancelar primero las reservas; no se cancelan automaticamente.
 
 ## API (requiere JWT)
 
@@ -54,4 +54,4 @@ Ejemplos: `manage.py cargar_eventos_demo` (necesita lugares y tradiciones de eje
 turismo/test_eventos.py: 12 pruebas unitarias del servicio con repositorio falso y la
 fecha inyectada (sin base de datos) y 14 pruebas de API. eventos.js entra en las pruebas
 de JavaScript. Peticiones: "API Django - practica" 50 a 56 y la coleccion de Thunder.
-No se midieron rendimiento, cobertura ni SonarQube para este modulo.
+Cobertura Python: 97.19% de lineas y 96.43% de ramas. SonarQube quedo en Quality Gate OK; detalle en `docs/SONAR_COBERTURA.md`.
