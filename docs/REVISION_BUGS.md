@@ -32,3 +32,18 @@ En Thunder Client se verifico visualmente el 401 esperado de la peticion sin tok
 Referencias:
 - https://www.sqlite.org/quirks.html#sqlite_does_not_do_full_unicode_case_folding_by_default
 - https://docs.thunderclient.com/protocols/http
+
+## Hallazgos de las pruebas funcionales, de API y de entorno (9 y 10 de diciembre de 2026)
+
+| Problema reproducido | Correccion | Comprobacion |
+| --- | --- | --- |
+| Las migraciones y las 166 pruebas se ejecutaron sobre SQLite creyendo que era PostgreSQL: las variables `DB_*` no estaban definidas en esa terminal | Comprobar el motor con `connection.vendor` antes de probar y crear `scripts/iniciar.ps1` y `scripts/pruebas.ps1`, que fijan la base | La salida mostro `postgresql db_turismo` y la prueba de concurrencia de reservas dejo de omitirse |
+| Cypress 16 fallo con "Your project does not contain a default supportFile" | Agregar `supportFile: false` en `cypress.config.js` | Cypress abrio y listo los archivos de prueba |
+| Cypress 16 fallo con "Cypress.env() was removed in Cypress version 16.0.0" | Leer usuario y clave con `cy.env([...])` en lugar de `Cypress.env()` | `npx cypress run`: 3 archivos, 6 pruebas aprobadas |
+| Newman marcaba "request url is empty" en todas las peticiones de la coleccion | En `postman/Turismo.newman.collection.json` la direccion va como texto y no como objeto con solo `raw` | Newman: 40 peticiones, 133 validaciones, 0 fallos |
+| Una segunda corrida de Newman fallaba al crear la resena (ya existia una vigente por reserva) | Agregar la peticion 39, que elimina la resena al terminar | Tres corridas seguidas sin fallos |
+| `npm install` reporto 19 vulnerabilidades (6 moderadas, 12 altas, 1 critica) | Sin cambios por ahora: son dependencias de Cypress y Newman, solo de desarrollo; `npm audit fix` puede romper las pruebas | Pendiente de revisar con `npm audit` y documentar |
+
+Notas:
+- Ninguno de estos hallazgos fue un defecto de la aplicacion: eran del entorno y de las herramientas de prueba.
+- Las pruebas de Cypress y Newman limpian lo que crean (cancelan la reserva, eliminan la resena) para poder repetirse.
