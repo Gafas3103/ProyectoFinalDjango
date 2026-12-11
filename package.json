@@ -23,6 +23,7 @@
   },
   "homepage": "https://github.com/Gafas3103/ProyectoFinalDjango#readme",
   "devDependencies": {
-    "cypress": "^16.5.1"
+    "cypress": "^16.5.1",
+    "newman": "^6.2.3"
   }
 }
