@@ -4,7 +4,7 @@ from turismo.models import EventoCultural, cupos_ocupados_evento
 from turismo.textos import clave_texto
 
 
-# clases
+# ** Capa de repositorio de eventos culturales: la unica que consulta y guarda en la base (ORM de Django)
 class EventosRepository:
     # consultas
     def listar(self, incluir_inactivos=False):
@@ -41,6 +41,7 @@ class EventosRepository:
         evento.save()
         return evento
 
+    # borrado logico: la fila se conserva
     def desactivar(self, evento):
         evento.activo = False
         evento.save(update_fields=['activo'])

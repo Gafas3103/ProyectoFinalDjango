@@ -83,7 +83,7 @@ configurados al elegir la base de pruebas.
 | Tipo | Comando |
 | --- | --- |
 | Django (unitarias aisladas y de API) y JavaScript | `.\scripts\pruebas.ps1` |
-| Funcionales con Cypress, servidor e2e en 8002 | `npx cypress run --config baseUrl=http://127.0.0.1:8002` |
+| Funcionales con Cypress, servidor e2e en 8002 | `npx cypress run --browser edge --config baseUrl=http://127.0.0.1:8002` |
 | API con Newman, servidor e2e en 8002 | `.\scripts\newman.ps1 -Url http://127.0.0.1:8002` |
 | Rendimiento con k6, servidor e2e en 8002 | `.\scripts\rendimiento.ps1 -Perfil carga` |
 

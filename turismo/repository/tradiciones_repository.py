@@ -2,7 +2,7 @@ from turismo.models import Tradicion
 from turismo.textos import clave_texto
 
 
-# clases
+# ** Capa de repositorio de tradiciones: la unica que consulta y guarda en la base (ORM de Django)
 class TradicionesRepository:
     # consultas
     def listar(self, incluir_inactivas=False):
@@ -36,6 +36,7 @@ class TradicionesRepository:
         tradicion.save()
         return tradicion
 
+    # borrado logico: la fila se conserva
     def desactivar(self, tradicion):
         tradicion.activo = False
         tradicion.save(update_fields=['activo'])

@@ -2,7 +2,8 @@ from django.utils import timezone
 from turismo.repository.reservas_repository import ReservasRepository
 
 
-# clases
+# ** Capa de servicio de reservas: aqui van las reglas de negocio
+# la API le pide todo al service y el service usa el repository para llegar a la base
 class ReservasService:
     # constructor
     def __init__(self, repository=None, ahora=None):
@@ -20,7 +21,7 @@ class ReservasService:
             return None
         return reserva
 
-    # validaciones
+    # ** Reglas de negocio (si algo no se cumple se lanza ValueError y la API responde 400)
     def validar_evento(self, evento):
         if not evento.activo:
             raise ValueError('El evento esta inactivo y no recibe reservas.')
@@ -34,6 +35,7 @@ class ReservasService:
 
     # guardar
     def crear(self, usuario, evento, cantidad):
+        # ** se bloquea el evento mientras se revisan los cupos: dos personas no pueden tomar el mismo cupo
         with self.repository.transaccion():
             evento = self.repository.bloquear_evento(evento.pk)
             self.validar_evento(evento)

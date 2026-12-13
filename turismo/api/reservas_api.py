@@ -5,15 +5,17 @@ from turismo.serializers.reservas_serializer import ReservaSerializer
 from turismo.service.reservas_service import ReservasService
 
 
-# clases
+# ** Metodos CRUD de reservas (capa API: recibe la peticion HTTP y responde JSON)
+# /api/reservas/       -> GET lista y POST crea
+# /api/reservas/<id>/  -> GET consulta, PUT/PATCH actualiza y DELETE desactiva
 class ReservaListApi(APIView):
-    # listar: cada persona ve las suyas; el administrador ve todas
+    # ** Listar (GET): cada persona ve las suyas; el administrador ve todas
     def get(self, request):
         incluir = request.query_params.get('incluir_canceladas') == '1'
         reservas = ReservasService().listar(request.user, incluir)
         return Response(ReservaSerializer(reservas, many=True).data)
 
-    # crear: el usuario siempre es quien hace la peticion
+    # ** Crear (POST): el usuario siempre es quien hace la peticion
     def post(self, request):
         serializer = ReservaSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -28,14 +30,14 @@ class ReservaDetailApi(APIView):
     def buscar(self, request, id):
         return ReservasService().buscar(id, request.user)
 
-    # consultar
+    # ** Consultar (GET con id): trae un registro o responde 404
     def get(self, request, id):
         reserva = self.buscar(request, id)
         if reserva is None:
             return Response({'detail': 'Reserva no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
         return Response(ReservaSerializer(reserva).data)
 
-    # actualizar la cantidad
+    # ** Actualizar (PUT o PATCH): solo cambia la cantidad
     def put(self, request, id):
         return self.actualizar(request, id, partial=False)
 
@@ -56,7 +58,7 @@ class ReservaDetailApi(APIView):
             return Response({'detail': str(error)}, status=status.HTTP_400_BAD_REQUEST)
         return Response(ReservaSerializer(reserva).data)
 
-    # baja logica: cancela y libera los cupos
+    # ** Eliminar (DELETE): cancela y libera los cupos
     def delete(self, request, id):
         reserva = self.buscar(request, id)
         if reserva is None:

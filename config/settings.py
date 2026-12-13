@@ -88,7 +88,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
-# autenticacion
+# ** Autenticacion JWT: toda la API exige un token valido (IsAuthenticated)
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -98,6 +98,7 @@ REST_FRAMEWORK = {
     ],
 }
 
+# el token de acceso dura 30 minutos y el de renovacion 1 dia
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),

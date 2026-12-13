@@ -24,7 +24,10 @@ function preparar(archivo) {
         },
         fetch: async () => { throw new TypeError('Failed to fetch'); }
     });
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'turismo', 'static', 'turismo', archivo), 'utf8'), contexto);
+    // igual que en el navegador: primero comun.js y despues el archivo de la pantalla
+    for (const nombre of ['comun.js', archivo]) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'turismo', 'static', 'turismo', nombre), 'utf8'), contexto);
+    }
     return { contexto, valores };
 }
 

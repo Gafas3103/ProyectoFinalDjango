@@ -2,7 +2,7 @@ from turismo.models import LugarCultural
 from turismo.textos import clave_texto
 
 
-# clases
+# ** Capa de repositorio de lugares culturales: la unica que consulta y guarda en la base (ORM de Django)
 class LugaresRepository:
     # consultas
     def listar(self, incluir_inactivos=False):
@@ -42,6 +42,7 @@ class LugaresRepository:
         lugar.save()
         return lugar
 
+    # borrado logico: la fila se conserva
     def desactivar(self, lugar):
         lugar.activo = False
         lugar.save(update_fields=['activo'])

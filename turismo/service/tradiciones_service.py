@@ -2,7 +2,8 @@ from turismo.repository.tradiciones_repository import TradicionesRepository
 from turismo.textos import clave_texto
 
 
-# clases
+# ** Capa de servicio de tradiciones: aqui van las reglas de negocio
+# la API le pide todo al service y el service usa el repository para llegar a la base
 class TradicionesService:
     # constructor
     def __init__(self):
@@ -15,7 +16,7 @@ class TradicionesService:
     def buscar(self, id):
         return self.repository.buscar(id)
 
-    # validaciones
+    # ** Reglas de negocio (si algo no se cumple se lanza ValueError y la API responde 400)
     def validar(self, data, tradicion=None):
         nombre = data.get('nombre', tradicion.nombre if tradicion else '')
         municipio = data.get('municipio', tradicion.municipio if tradicion else '')

@@ -5,15 +5,17 @@ from turismo.serializers.eventos_serializer import EventoSerializer
 from turismo.service.eventos_service import EventosService
 
 
-# clases
+# ** Metodos CRUD de eventos culturales (capa API: recibe la peticion HTTP y responde JSON)
+# /api/eventos/       -> GET lista y POST crea
+# /api/eventos/<id>/  -> GET consulta, PUT/PATCH actualiza y DELETE desactiva
 class EventoListApi(APIView):
-    # listar
+    # ** Listar (GET): por peticion API traemos los registros
     def get(self, request):
         incluir = request.query_params.get('incluir_inactivos') == '1'
         eventos = EventosService().listar(incluir)
         return Response(EventoSerializer(eventos, many=True).data)
 
-    # crear
+    # ** Crear (POST): el serializer valida los datos y el service los guarda
     def post(self, request):
         serializer = EventoSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -25,14 +27,14 @@ class EventoListApi(APIView):
 
 
 class EventoDetailApi(APIView):
-    # consultar
+    # ** Consultar (GET con id): trae un registro o responde 404
     def get(self, request, id):
         evento = EventosService().buscar(id)
         if evento is None:
             return Response({'detail': 'Evento no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
         return Response(EventoSerializer(evento).data)
 
-    # actualizar
+    # ** Actualizar (PUT cambia todo, PATCH solo los campos enviados)
     def put(self, request, id):
         return self.actualizar(request, id, partial=False)
 
@@ -52,7 +54,7 @@ class EventoDetailApi(APIView):
             return Response({'detail': str(error)}, status=status.HTTP_400_BAD_REQUEST)
         return Response(EventoSerializer(evento).data)
 
-    # baja logica
+    # ** Eliminar (DELETE): borrado logico, solo marca activo = False
     def delete(self, request, id):
         service = EventosService()
         evento = service.buscar(id)

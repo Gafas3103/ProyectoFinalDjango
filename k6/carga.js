@@ -25,7 +25,6 @@ export const options = {
             { duration: '10s', target: 0 },
         ] }),
     thresholds: limites,
-    gracefulStop: '5s',
     summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)'],
 };
 

@@ -3,7 +3,7 @@ from turismo.models import RutaCultural, ParadaRuta
 from turismo.textos import clave_texto
 
 
-# clases
+# ** Capa de repositorio de rutas culturales: la unica que consulta y guarda en la base (ORM de Django)
 class RutasRepository:
     # consultas
     def listar(self, incluir_inactivas=False):
@@ -49,6 +49,7 @@ class RutasRepository:
             ParadaRuta(ruta=ruta, lugar=lugar, orden=numero) for numero, lugar in enumerate(lugares, start=1)
         ])
 
+    # borrado logico: la fila se conserva
     def desactivar(self, ruta):
         ruta.activo = False
         ruta.save(update_fields=['activo'])
