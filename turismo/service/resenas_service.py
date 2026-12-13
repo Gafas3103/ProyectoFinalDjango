@@ -4,7 +4,8 @@ from turismo.repository.resenas_repository import ResenasRepository
 SIN_RESERVA = 'No encontramos esa reserva entre las tuyas.'
 
 
-# clases
+# ** Capa de servicio de reseñas: aqui van las reglas de negocio
+# la API le pide todo al service y el service usa el repository para llegar a la base
 class ResenasService:
     # constructor
     def __init__(self, repository=None, ahora=None):
@@ -30,7 +31,7 @@ class ResenasService:
             return None
         return resena
 
-    # validaciones
+    # ** Reglas de negocio (si algo no se cumple se lanza ValueError y la API responde 400)
     def validar_reserva(self, reserva, usuario):
         # quien no es dueño de la reserva recibe el mismo mensaje que si no existiera
         if reserva is None or reserva.usuario_id != usuario.pk:

@@ -1,134 +1,20 @@
+// Pantalla de resenas: usa las funciones de comun.js (sesion, login y peticion)
 // datos
 let eventos = [];
 let reservas = [];
 let resenas = [];
 let editando = null;
-const sesion = 'rutas_historia_sesion';
 const formulario = document.getElementById('form-resena');
 
-// mensajes
-function mostrarMensaje(texto, tipo = 'danger') {
-    const mensaje = document.getElementById('mensaje');
-    mensaje.textContent = texto;
-    mensaje.className = 'alert alert-' + tipo;
-    mensaje.hidden = false;
-}
-
-function ocultarMensaje() {
-    document.getElementById('mensaje').hidden = true;
-}
-
-function obtenerSesion() {
-    try {
-        const datos = JSON.parse(sessionStorage.getItem(sesion) || 'null');
-        if (datos && typeof datos.access === 'string' && datos.access.trim()
-            && typeof datos.refresh === 'string' && datos.refresh.trim()) return datos;
-    } catch (error) {
-        // se limpia una sesion que no se puede leer
-    }
-    sessionStorage.removeItem(sesion);
-    return null;
-}
-
-function mostrarPantalla(ingreso) {
-    document.getElementById('entrada').hidden = ingreso;
-    document.getElementById('panel').hidden = !ingreso;
-    document.getElementById('salir').hidden = !ingreso;
-}
-
-function cerrarSesion() {
-    sessionStorage.removeItem(sesion);
+// al cerrar sesion se borra lo que se veia
+function limpiarPantalla() {
     eventos = [];
     reservas = [];
     resenas = [];
     limpiarFormulario();
-    document.getElementById('form-login').reset();
     document.getElementById('solo-mias').checked = false;
     document.getElementById('lista').replaceChildren();
-    ocultarMensaje();
-    mostrarPantalla(false);
 }
-
-// peticiones
-async function enviar(ruta, opciones) {
-    try {
-        return await fetch(ruta, opciones);
-    } catch (error) {
-        throw new Error('No hay conexión con el servidor. Revisa que Django esté funcionando en el puerto 8001.');
-    }
-}
-
-async function leerRespuesta(respuesta) {
-    try {
-        return await respuesta.json();
-    } catch (error) {
-        throw new Error('El servidor devolvió una respuesta inesperada. Revisa la terminal de Django.');
-    }
-}
-
-async function peticion(ruta, metodo = 'GET', datos = null, reintentar = true) {
-    const actual = obtenerSesion();
-    if (!actual) throw new Error('Ingresa a tu cuenta para continuar.');
-    const opciones = {
-        method: metodo,
-        headers: { 'Authorization': 'Bearer ' + actual.access, 'Content-Type': 'application/json' }
-    };
-    if (datos !== null) opciones.body = JSON.stringify(datos);
-    const respuesta = await enviar(ruta, opciones);
-    if (respuesta.status === 401) {
-        if (reintentar) {
-            const renovacion = await enviar('/api/token/refresh/', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ refresh: actual.refresh })
-            });
-            if (renovacion.ok) {
-                const tokens = await leerRespuesta(renovacion);
-                sessionStorage.setItem(sesion, JSON.stringify({ ...actual, access: tokens.access }));
-                return peticion(ruta, metodo, datos, false);
-            }
-        }
-        cerrarSesion();
-        throw new Error('La sesión terminó. Ingresa otra vez.');
-    }
-    if (respuesta.status === 204) return null;
-    const resultado = await leerRespuesta(respuesta);
-    if (!respuesta.ok) {
-        const errores = Object.entries(resultado).map(([campo, valor]) => {
-            return (campo === 'detail' ? '' : campo + ': ') + (Array.isArray(valor) ? valor.join(' ') : valor);
-        });
-        throw new Error(errores.join(' '));
-    }
-    return resultado;
-}
-
-// login
-document.getElementById('form-login').addEventListener('submit', async (evento) => {
-    evento.preventDefault();
-    ocultarMensaje();
-    const boton = document.getElementById('ingresar');
-    boton.disabled = true;
-    boton.textContent = 'Ingresando...';
-    try {
-        const respuesta = await enviar('/api/token/', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                username: document.getElementById('usuario').value.trim(),
-                password: document.getElementById('clave').value
-            })
-        });
-        if (respuesta.status === 401 || respuesta.status === 400) throw new Error('No se pudo ingresar. Revisa el usuario y la contraseña.');
-        if (!respuesta.ok) throw new Error('El servidor no pudo iniciar sesión. Revisa la terminal de Django.');
-        sessionStorage.setItem(sesion, JSON.stringify(await leerRespuesta(respuesta)));
-        document.getElementById('clave').value = '';
-        mostrarPantalla(true);
-        await cargarTodo();
-    } catch (error) {
-        mostrarMensaje(error.message === 'Failed to fetch' ? 'No hay conexión con el servidor.' : error.message);
-    } finally {
-        boton.disabled = false;
-        boton.textContent = 'Ingresar';
-    }
-});
 
 // consultas
 // el id de la persona viene en el token; el servidor valida igual cada reseña
@@ -141,47 +27,20 @@ function idUsuario() {
     }
 }
 
-async function cargarTodo() {
-    const boton = document.getElementById('recargar');
-    boton.disabled = true;
-    try {
-        [eventos, reservas, resenas] = await Promise.all([
-            peticion('/api/eventos/'),
-            peticion('/api/reservas/'),
-            peticion('/api/resenas/')
-        ]);
-        llenarFiltro(document.getElementById('filtro-evento').value);
-        llenarReservas(document.getElementById('reserva').value);
-        mostrarResenas();
-    } finally {
-        boton.disabled = false;
-    }
-}
-
-function formatoFecha(texto) {
-    return new Date(texto).toLocaleString('es-CO', {
-        timeZone: 'America/Bogota', dateStyle: 'medium', timeStyle: 'short'
-    });
+// ** Por peticion a la API traemos los datos que muestra esta pantalla
+async function cargarDatos() {
+    [eventos, reservas, resenas] = await Promise.all([
+        peticion('/api/eventos/'),
+        peticion('/api/reservas/'),
+        peticion('/api/resenas/')
+    ]);
+    llenarFiltro(document.getElementById('filtro-evento').value);
+    llenarReservas(document.getElementById('reserva').value);
+    mostrarResenas();
 }
 
 function estrellas(valor) {
     return '★'.repeat(valor) + '☆'.repeat(5 - valor);
-}
-
-function agregarCelda(fila, texto) {
-    const celda = document.createElement('td');
-    celda.textContent = texto;
-    fila.appendChild(celda);
-    return celda;
-}
-
-function agregarBoton(contenedor, texto, clase, accion) {
-    const boton = document.createElement('button');
-    boton.type = 'button';
-    boton.textContent = texto;
-    boton.className = 'btn btn-sm ' + clase;
-    boton.addEventListener('click', accion);
-    contenedor.appendChild(boton);
 }
 
 function agregarOpcion(selector, valor, texto) {
@@ -289,6 +148,7 @@ function editarResena(id) {
     document.getElementById('comentario').focus();
 }
 
+// ** Guardar: POST si es nuevo; PUT o PATCH si se esta editando
 formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     ocultarMensaje();
@@ -303,12 +163,13 @@ formulario.addEventListener('submit', async (evento) => {
         if (actualizando) await peticion('/api/resenas/' + editando + '/', 'PATCH', datos);
         else await peticion('/api/resenas/', 'POST', { reserva: Number(document.getElementById('reserva').value), ...datos });
         limpiarFormulario();
-        await cargarTodo();
+        await recargar();
         mostrarMensaje(actualizando ? 'La reseña fue actualizada.' : 'Gracias, tu reseña fue publicada.', 'success');
     } catch (error) { mostrarMensaje(error.message); }
     finally { boton.disabled = false; }
 });
 
+// ** Eliminar: DELETE a la API; es borrado logico, el registro se conserva
 async function eliminarResena(id) {
     const resena = resenas.find(item => item.id === id);
     if (!confirm('¿Eliminar la reseña de "' + resena.evento_nombre + '"? Dejará de mostrarse.')) return;
@@ -316,7 +177,7 @@ async function eliminarResena(id) {
         ocultarMensaje();
         await peticion('/api/resenas/' + id + '/', 'DELETE');
         if (editando === id) limpiarFormulario();
-        await cargarTodo();
+        await recargar();
         mostrarMensaje('La reseña fue eliminada.', 'success');
     } catch (error) { mostrarMensaje(error.message); }
 }
@@ -325,13 +186,7 @@ async function eliminarResena(id) {
 document.getElementById('comentario').addEventListener('input', mostrarContador);
 document.getElementById('filtro-evento').addEventListener('change', mostrarResenas);
 document.getElementById('solo-mias').addEventListener('change', mostrarResenas);
-document.getElementById('salir').addEventListener('click', cerrarSesion);
 document.getElementById('cancelar-edicion').addEventListener('click', limpiarFormulario);
-document.getElementById('recargar').addEventListener('click', async () => {
-    try { ocultarMensaje(); await cargarTodo(); }
-    catch (error) { mostrarMensaje(error.message); }
-});
 
 // inicio
-mostrarPantalla(Boolean(obtenerSesion()));
-if (obtenerSesion()) cargarTodo().catch(error => mostrarMensaje(error.message));
+iniciar();

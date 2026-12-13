@@ -5,16 +5,24 @@ from django.core.validators import RegexValidator, MinLengthValidator, MinValueV
 from django.db import models
 
 
-# clases
+# ** Expresiones regulares: se escriben una vez y las usan lugares, tradiciones, rutas y eventos
+# nombre: letras (con tildes y ñ), numeros y signos comunes como . , ' & ( ) / -
+NOMBRE_VALIDO = RegexValidator(
+    regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9][A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9 .,'&()/\-]*\Z",
+    message='El nombre solo permite letras, numeros y signos comunes.',
+)
+# municipio: solo letras, separadas por espacio, apostrofo o guion (rechaza "Bogota123")
+MUNICIPIO_VALIDO = RegexValidator(
+    regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?:[ '\-][A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\Z",
+    message='Escribe el municipio con letras y espacios.',
+)
+
+
+# ** Modelos: cada clase es una tabla de PostgreSQL
+# todas tienen "activo": borrar no elimina la fila, solo la marca como inactiva (borrado logico)
 class LugarCultural(models.Model):
-    nombre = models.CharField(max_length=140, validators=[RegexValidator(
-        regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9][A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9 .,'&()/\-]*\Z",
-        message='El nombre solo permite letras, numeros y signos comunes.',
-    )])
-    municipio = models.CharField(max_length=100, validators=[RegexValidator(
-        regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?:[ '\-][A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\Z",
-        message='Escribe el municipio con letras y espacios.',
-    )])
+    nombre = models.CharField(max_length=140, validators=[NOMBRE_VALIDO])
+    municipio = models.CharField(max_length=100, validators=[MUNICIPIO_VALIDO])
     direccion = models.CharField(max_length=200, blank=True)
     descripcion = models.TextField(max_length=2000, validators=[MinLengthValidator(20)])
     activo = models.BooleanField(default=True)
@@ -31,14 +39,8 @@ class Tradicion(models.Model):
         ('celebracion', 'Celebracion'),
         ('relato', 'Relato oral'),
     ]
-    nombre = models.CharField(max_length=140, validators=[RegexValidator(
-        regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9][A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9 .,'&()/\-]*\Z",
-        message='El nombre solo permite letras, numeros y signos comunes.',
-    )])
-    municipio = models.CharField(max_length=100, validators=[RegexValidator(
-        regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?:[ '\-][A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\Z",
-        message='Escribe el municipio con letras y espacios.',
-    )])
+    nombre = models.CharField(max_length=140, validators=[NOMBRE_VALIDO])
+    municipio = models.CharField(max_length=100, validators=[MUNICIPIO_VALIDO])
     tipo = models.CharField(max_length=20, choices=TIPOS)
     epoca = models.CharField(max_length=100, blank=True)
     descripcion = models.TextField(max_length=2000, validators=[MinLengthValidator(20)])
@@ -50,14 +52,8 @@ class Tradicion(models.Model):
 
 
 class RutaCultural(models.Model):
-    nombre = models.CharField(max_length=140, validators=[RegexValidator(
-        regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9][A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9 .,'&()/\-]*\Z",
-        message='El nombre solo permite letras, numeros y signos comunes.',
-    )])
-    municipio = models.CharField(max_length=100, validators=[RegexValidator(
-        regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?:[ '\-][A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\Z",
-        message='Escribe el municipio con letras y espacios.',
-    )])
+    nombre = models.CharField(max_length=140, validators=[NOMBRE_VALIDO])
+    municipio = models.CharField(max_length=100, validators=[MUNICIPIO_VALIDO])
     descripcion = models.TextField(max_length=2000, validators=[MinLengthValidator(20)])
     duracion_minutos = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(1440)])
     lugares = models.ManyToManyField(LugarCultural, through='ParadaRuta')
@@ -83,11 +79,9 @@ class ParadaRuta(models.Model):
     def __str__(self):
         return f'{self.ruta_id} · {self.orden}'
 
+
 class EventoCultural(models.Model):
-    nombre = models.CharField(max_length=140, validators=[RegexValidator(
-        regex=r"\A[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9][A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9 .,'&()/\-]*\Z",
-        message='El nombre solo permite letras, numeros y signos comunes.',
-    )])
+    nombre = models.CharField(max_length=140, validators=[NOMBRE_VALIDO])
     descripcion = models.TextField(max_length=2000, validators=[MinLengthValidator(20)])
     lugar = models.ForeignKey(LugarCultural, on_delete=models.PROTECT)
     tradicion = models.ForeignKey(Tradicion, on_delete=models.PROTECT, null=True, blank=True)
@@ -117,7 +111,7 @@ class Reserva(models.Model):
     class Meta:
         ordering = ['-creada', '-id']
         constraints = [
-            # una sola reserva confirmada por persona y evento
+            # ** una sola reserva confirmada por persona y evento; si la cancela puede reservar otra vez
             models.UniqueConstraint(fields=['evento', 'usuario'], condition=Q(activo=True), name='una_reserva_activa_por_evento'),
         ]
 

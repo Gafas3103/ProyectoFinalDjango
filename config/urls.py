@@ -12,7 +12,8 @@ from turismo.api.rutas_api import RutaListApi, RutaDetailApi
 from turismo.api.tradiciones_api import TradicionListApi, TradicionDetailApi
 
 
-# rutas
+# ** Rutas: las pantallas HTML (sin /api) y los endpoints de la API (/api/...)
+# customers/ y typedocuments/ son el ejercicio anterior de la clase
 urlpatterns = [
     path('', inicio, name='inicio'),
     path('tradiciones/', tradiciones, name='tradiciones-pantalla'),
@@ -38,6 +39,7 @@ urlpatterns = [
     path('customers/<int:id>/', CustomerDetailApi.as_view(), name='customer-detail'),
     path('typedocuments/', TypeDocumentApi.as_view(), name='typedocuments'),
     path('typedocuments/<int:id>/', TypeDocumentDetailApi.as_view(), name='typedocument-detail'),
+    # ** Login: con usuario y clave entrega los tokens access y refresh
     path('api/token/', TokenObtainPairView.as_view(), name='token-obtain'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
 ]

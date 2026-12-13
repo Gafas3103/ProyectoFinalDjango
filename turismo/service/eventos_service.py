@@ -3,7 +3,8 @@ from turismo.repository.eventos_repository import EventosRepository
 from turismo.textos import clave_texto
 
 
-# clases
+# ** Capa de servicio de eventos culturales: aqui van las reglas de negocio
+# la API le pide todo al service y el service usa el repository para llegar a la base
 class EventosService:
     # constructor
     def __init__(self, repository=None, ahora=None):
@@ -17,7 +18,7 @@ class EventosService:
     def buscar(self, id):
         return self.repository.buscar(id)
 
-    # validaciones
+    # ** Reglas de negocio (si algo no se cumple se lanza ValueError y la API responde 400)
     def validar(self, data, evento=None):
         nombre = data.get('nombre', evento.nombre if evento else '')
         lugar = data.get('lugar', evento.lugar if evento else None)

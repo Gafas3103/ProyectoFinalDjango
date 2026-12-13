@@ -113,3 +113,17 @@ solo al codigo Python. Ver `docs/SONAR_COBERTURA.md`.
 ## Auditoria npm (11 de diciembre de 2026)
 
 `npm audit` encontro 19 avisos (6 moderados, 12 altos y 1 critico) en dependencias de Newman. npm propone Newman 4.6.1 mediante un cambio mayor; no se actualizo automaticamente para no romper la coleccion. El equipo debe evaluar una version compatible y repetir Newman/Cypress antes de cerrar esta observacion.
+
+## Limpieza y simplificacion (13 de diciembre de 2026)
+
+| Problema encontrado | Correccion | Comprobacion |
+| --- | --- | --- |
+| SonarQube midio 18% de lineas duplicadas: las seis pantallas repetian sesion, login y peticiones | Se creo `turismo/static/turismo/comun.js` con ese codigo; cada pantalla solo define `cargarDatos()` y `limpiarPantalla()`. El JavaScript bajo de 2009 a 1315 lineas | 24 pruebas de Node y 166 de Django aprobadas |
+| Las expresiones regulares de nombre y municipio estaban copiadas en cuatro modelos | Se definen una vez (`NOMBRE_VALIDO` y `MUNICIPIO_VALIDO`) en `turismo/models.py` | `makemigrations --check`: sin cambios |
+| k6 2.4.0 avisaba `unknown field "gracefulStop"` | Se quito esa opcion, que k6 no acepta a nivel general | `k6 inspect k6/carga.js` sin avisos |
+| Cypress avisaba que Electron esta obsoleto como navegador de prueba | `npm run test:e2e` usa `--browser edge` | Pendiente repetir con el usuario de pruebas |
+| `npm audit` sigue con 5 avisos altos por `@faker-js/faker` 5.5.3 | Riesgo aceptado: incluso la ultima version de `postman-collection` (5.3.1) fija esa version, solo se usa al desarrollar y la coleccion no usa variables `$random` | `npm audit` |
+
+Se agregaron comentarios marcados con `**` en los puntos que se explican en la sustentacion (CRUD, reglas de negocio, borrado logico, concurrencia, JWT y expresiones regulares). Cobertura despues de los cambios: 1221 lineas, 34 sin cubrir, 224 ramas y 8 sin cubrir (97.22% de lineas y 96.43% de ramas).
+
+Al repetir SonarQube despues de la limpieza, el Quality Gate fallo por "cobertura del codigo nuevo 8.4%": las 100 lineas nuevas sin cubrir eran todas de JavaScript (`comun.js` y las pantallas), que no genera informe de cobertura; las 10 lineas nuevas de Python estaban cubiertas. Se agrego `sonar.coverage.exclusions=turismo/static/**` para que la cobertura se mida solo en Python, como ya se explicaba en el analisis. La duplicacion bajo de 18.0% a 1.6%.

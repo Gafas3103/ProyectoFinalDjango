@@ -3,7 +3,7 @@ from django.db.models import Q
 from turismo.models import Resena, Reserva
 
 
-# clases
+# ** Capa de repositorio de reseñas: la unica que consulta y guarda en la base (ORM de Django)
 class ResenasRepository:
     # consultas
     def listar(self, evento_id=None, autor_id=None, incluir_inactivas=False, visibles_para=None):
@@ -28,7 +28,7 @@ class ResenasRepository:
     def buscar_reserva(self, id):
         return Reserva.objects.select_related('evento', 'usuario').filter(pk=id).first()
 
-    # concurrencia: la fila de la reserva se bloquea hasta terminar la transaccion
+    # ** Concurrencia: la fila de la reserva se bloquea hasta terminar la transaccion
     def transaccion(self):
         return transaction.atomic()
 
@@ -45,6 +45,7 @@ class ResenasRepository:
         resena.save(update_fields=['calificacion', 'comentario'])
         return resena
 
+    # borrado logico: la fila se conserva
     def desactivar(self, resena):
         resena.activo = False
         resena.save(update_fields=['activo'])

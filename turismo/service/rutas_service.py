@@ -2,7 +2,8 @@ from turismo.repository.rutas_repository import RutasRepository
 from turismo.textos import clave_texto
 
 
-# clases
+# ** Capa de servicio de rutas culturales: aqui van las reglas de negocio
+# la API le pide todo al service y el service usa el repository para llegar a la base
 class RutasService:
     # constructor
     def __init__(self, repository=None):
@@ -15,7 +16,7 @@ class RutasService:
     def buscar(self, id):
         return self.repository.buscar(id)
 
-    # validaciones
+    # ** Reglas de negocio (si algo no se cumple se lanza ValueError y la API responde 400)
     def validar(self, data, ruta=None):
         nombre = data.get('nombre', ruta.nombre if ruta else '')
         municipio = data.get('municipio', ruta.municipio if ruta else '')

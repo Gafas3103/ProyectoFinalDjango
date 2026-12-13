@@ -2,7 +2,7 @@ from django.db import transaction
 from turismo.models import Reserva, EventoCultural, cupos_ocupados_evento
 
 
-# clases
+# ** Capa de repositorio de reservas: la unica que consulta y guarda en la base (ORM de Django)
 class ReservasRepository:
     # consultas
     def listar(self, usuario, todas=False, incluir_canceladas=False):
@@ -25,7 +25,7 @@ class ReservasRepository:
     def tiene_confirmadas(self, evento):
         return Reserva.objects.filter(evento=evento, activo=True).exists()
 
-    # concurrencia: la fila del evento se bloquea hasta terminar la transaccion
+    # ** Concurrencia: la fila del evento se bloquea hasta terminar la transaccion
     def transaccion(self):
         return transaction.atomic()
 
@@ -41,6 +41,7 @@ class ReservasRepository:
         reserva.save(update_fields=['cantidad'])
         return reserva
 
+    # borrado logico: la fila se conserva
     def cancelar(self, reserva):
         reserva.estado = 'cancelada'
         reserva.activo = False

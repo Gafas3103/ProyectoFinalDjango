@@ -2,7 +2,8 @@ from turismo.repository.lugares_repository import LugaresRepository
 from turismo.textos import clave_texto
 
 
-# clases
+# ** Capa de servicio de lugares culturales: aqui van las reglas de negocio
+# la API le pide todo al service y el service usa el repository para llegar a la base
 class LugaresService:
     # constructor
     def __init__(self):
@@ -15,7 +16,7 @@ class LugaresService:
     def buscar(self, id):
         return self.repository.buscar(id)
 
-    # validaciones
+    # ** Reglas de negocio (si algo no se cumple se lanza ValueError y la API responde 400)
     def validar_repetido(self, data, lugar=None):
         nombre = data.get('nombre', lugar.nombre if lugar else '')
         municipio = data.get('municipio', lugar.municipio if lugar else '')
